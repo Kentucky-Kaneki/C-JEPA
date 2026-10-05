@@ -58,7 +58,7 @@ plots/
 # IDE & System metadata
 .idea/
 .vscode/
-*.swp
-*.swo
-.DS_Store
-Thumbs.db
+# External dependencies & temporary backups
+external/
+*_backup/
+experiments/*_backup/

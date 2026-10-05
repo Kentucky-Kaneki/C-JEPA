@@ -13,7 +13,7 @@
       "250",
       "500"
     ],
-    "timestamp": "2026-09-22T20:21:49Z"
+    "timestamp": "2026-09-22T22:16:42Z"
   },
   "scales": {
     "5": {
@@ -39,93 +39,93 @@
         "model_size_mb": 2.7177734375,
         "train_time_sec": 0.0,
         "epochs_trained": 10,
-        "gpu_mean_latency_ms": 243.7556478881836,
-        "gpu_p50_latency_ms": 199.34925079345703,
-        "gpu_p95_latency_ms": 446.4667541503906,
-        "gpu_throughput_fps": 262.5580188786366,
+        "gpu_mean_latency_ms": 2.1685446429252626,
+        "gpu_p50_latency_ms": 1.9835999608039856,
+        "gpu_p95_latency_ms": 3.313209557533264,
+        "gpu_throughput_fps": 29512.881004684816,
         "gpu_peak_vram_mb": 41.9365234375,
-        "cpu_mean_latency_ms": 280.44585600087885,
-        "cpu_p50_latency_ms": 219.6713000012096
+        "cpu_mean_latency_ms": 6.106362000282388,
+        "cpu_p50_latency_ms": 6.015200000547338
       },
       "latent_geometry": {
-        "effective_rank": 7.562648751378876,
-        "effective_rank_fraction": 0.11816638674029493,
-        "median_std": 0.939667820930481,
+        "effective_rank": 7.7424163518391715,
+        "effective_rank_fraction": 0.12097525549748706,
+        "median_std": 0.9578527212142944,
         "near_constant_fraction": 0.0,
-        "mean_pairwise_cosine_sim": 0.07577045795795796,
-        "wang_isola_uniformity": -2.2499146461486816,
+        "mean_pairwise_cosine_sim": 0.059353889045295295,
+        "wang_isola_uniformity": -2.304232597351074,
         "is_collapsed": false
       },
       "operational_detection": {
         "total_samples": 11352,
         "total_attacks": 5308,
-        "attacks_detected": 4915,
-        "attacks_missed": 393,
+        "attacks_detected": 4920,
+        "attacks_missed": 388,
         "clean_steps": 6044,
-        "clean_correct": 5452,
-        "false_alarms": 592,
-        "attack_detection_rate_pct": 92.59608138658628,
-        "false_alarm_rate_pct": 9.794837855724687,
-        "precision_pct": 89.25004539676775,
-        "macro_f1": 0.9130365497122073,
+        "clean_correct": 5382,
+        "false_alarms": 662,
+        "attack_detection_rate_pct": 92.69027882441597,
+        "false_alarm_rate_pct": 10.953011250827267,
+        "precision_pct": 88.14045145109279,
+        "macro_f1": 0.9073518321867737,
         "macro_f1_ci_95": [
-          0.9074549485343003,
-          0.9179568434430558
+          0.9019600996533776,
+          0.9126290993929905
         ],
-        "balanced_accuracy": 0.914006217654308,
-        "auroc": 0.9620317152985616,
-        "pr_auc": 0.9536605580806845,
-        "fpr_at_95_recall": 0.18514228987425546
+        "balanced_accuracy": 0.9086863378679435,
+        "auroc": 0.961362233971723,
+        "pr_auc": 0.9515515391280308,
+        "fpr_at_95_recall": 0.16479152878888154
       },
       "adversary_policy_breakdown": {
         "bline_targeted": {
           "total_attacks": 4056,
-          "detected": 3835,
-          "missed": 221,
+          "detected": 3824,
+          "missed": 232,
           "clean_steps": 1620,
-          "false_alarms": 77,
-          "detection_rate_pct": 94.55128205128204,
-          "false_alarm_rate_pct": 4.753086419753086
+          "false_alarms": 137,
+          "detection_rate_pct": 94.28007889546352,
+          "false_alarm_rate_pct": 8.456790123456791
         },
         "meander_stealth": {
           "total_attacks": 1252,
-          "detected": 1080,
-          "missed": 172,
+          "detected": 1096,
+          "missed": 156,
           "clean_steps": 4424,
-          "false_alarms": 515,
-          "detection_rate_pct": 86.26198083067092,
-          "false_alarm_rate_pct": 11.641048824593128
+          "false_alarms": 525,
+          "detection_rate_pct": 87.53993610223642,
+          "false_alarm_rate_pct": 11.867088607594937
         }
       },
       "incident_early_detection": {
         "total_attack_incidents": 232,
-        "incidents_detected": 231,
-        "timely_detected_incidents": 223,
+        "incidents_detected": 229,
+        "timely_detected_incidents": 221,
         "late_detected_incidents": 8,
-        "missed_incidents": 1,
-        "incident_coverage_pct": 99.56896551724138,
-        "timely_coverage_pct": 96.12068965517241,
+        "missed_incidents": 3,
+        "incident_coverage_pct": 98.70689655172413,
+        "timely_coverage_pct": 95.25862068965517,
         "clean_trajectories": 32,
-        "false_alarm_trajectories": 23,
-        "trajectory_false_alarm_rate_pct": 71.875,
-        "mean_lead_steps": 2.675324675324675
+        "false_alarm_trajectories": 22,
+        "trajectory_false_alarm_rate_pct": 68.75,
+        "mean_lead_steps": 2.921397379912664
       },
       "anti_shortcut_audits": {
         "majority_baseline_macro_f1": 0.3474361922280984,
         "raw_features_macro_f1": 0.8589696942860705,
-        "jepa_latents_macro_f1": 0.9130365497122073,
-        "representation_gain_f1": 0.05406685542613676,
-        "dynamic_transitions_f1": 0.8924971857256719,
-        "static_transitions_f1": 0.8861149542197333,
-        "knn_nonparametric_macro_f1": 0.9143131304981832,
-        "knn_nonparametric_bal_acc": 0.9149718193184668,
+        "jepa_latents_macro_f1": 0.9073518321867737,
+        "representation_gain_f1": 0.048382137900703226,
+        "dynamic_transitions_f1": 0.8871523141271629,
+        "static_transitions_f1": 0.8765217110611436,
+        "knn_nonparametric_macro_f1": 0.9034529290910056,
+        "knn_nonparametric_bal_acc": 0.9036862057047614,
         "passed_anti_shortcut_audit": true
       },
       "anticipation_gap": {
-        "anticipation_macro_f1": 0.8459979180161233,
-        "anticipation_auroc": 0.9185702424870219,
-        "delta_f1_vs_realtime": -0.06703863169608393,
-        "delta_auroc_vs_realtime": -0.04346147281153967
+        "anticipation_macro_f1": 0.845576432800147,
+        "anticipation_auroc": 0.9142275598138143,
+        "delta_f1_vs_realtime": -0.061775399386626684,
+        "delta_auroc_vs_realtime": -0.04713467415790873
       }
     },
     "10": {
@@ -156,93 +156,93 @@
         "model_size_mb": 2.7568359375,
         "train_time_sec": 0.0,
         "epochs_trained": 10,
-        "gpu_mean_latency_ms": 1.433359203338623,
-        "gpu_p50_latency_ms": 1.2666879892349243,
-        "gpu_p95_latency_ms": 2.1390848517417895,
-        "gpu_throughput_fps": 44650.356903509804,
+        "gpu_mean_latency_ms": 2.5527208030223845,
+        "gpu_p50_latency_ms": 2.288640022277832,
+        "gpu_p95_latency_ms": 4.0563198804855345,
+        "gpu_throughput_fps": 25071.288612614793,
         "gpu_peak_vram_mb": 42.078125,
-        "cpu_mean_latency_ms": 4.168167998432182,
-        "cpu_p50_latency_ms": 4.015049998997711
+        "cpu_mean_latency_ms": 5.697185999015346,
+        "cpu_p50_latency_ms": 5.604999998467974
       },
       "latent_geometry": {
-        "effective_rank": 11.329388616977198,
-        "effective_rank_fraction": 0.17702169714026872,
-        "median_std": 1.0040373802185059,
+        "effective_rank": 11.232853049187726,
+        "effective_rank_fraction": 0.17551332889355822,
+        "median_std": 0.9804056882858276,
         "near_constant_fraction": 0.0,
-        "mean_pairwise_cosine_sim": 0.04145753566066066,
-        "wang_isola_uniformity": -2.809382915496826,
+        "mean_pairwise_cosine_sim": 0.0640931908470971,
+        "wang_isola_uniformity": -2.6699466705322266,
         "is_collapsed": false
       },
       "operational_detection": {
         "total_samples": 11352,
         "total_attacks": 5308,
-        "attacks_detected": 5179,
-        "attacks_missed": 129,
+        "attacks_detected": 5167,
+        "attacks_missed": 141,
         "clean_steps": 6044,
-        "clean_correct": 5855,
-        "false_alarms": 189,
-        "attack_detection_rate_pct": 97.56970610399397,
-        "false_alarm_rate_pct": 3.1270681667769686,
-        "precision_pct": 96.47913561847989,
-        "macro_f1": 0.9718876262618397,
+        "clean_correct": 5845,
+        "false_alarms": 199,
+        "attack_detection_rate_pct": 97.34363225320271,
+        "false_alarm_rate_pct": 3.29252150893448,
+        "precision_pct": 96.29146477823332,
+        "macro_f1": 0.9699421111826019,
         "macro_f1_ci_95": [
-          0.9688886966900159,
-          0.9747306977338486
+          0.9667151726809765,
+          0.9728626633273675
         ],
-        "balanced_accuracy": 0.972213189686085,
-        "auroc": 0.9938461050762132,
-        "pr_auc": 0.9900660236997639,
-        "fpr_at_95_recall": 0.01671078755790867
+        "balanced_accuracy": 0.9702555537213412,
+        "auroc": 0.9929816830557325,
+        "pr_auc": 0.9878712749751538,
+        "fpr_at_95_recall": 0.018199867637326273
       },
       "adversary_policy_breakdown": {
         "bline_targeted": {
           "total_attacks": 4056,
-          "detected": 4031,
-          "missed": 25,
+          "detected": 4028,
+          "missed": 28,
           "clean_steps": 1620,
-          "false_alarms": 57,
-          "detection_rate_pct": 99.3836291913215,
-          "false_alarm_rate_pct": 3.5185185185185186
+          "false_alarms": 68,
+          "detection_rate_pct": 99.30966469428007,
+          "false_alarm_rate_pct": 4.197530864197531
         },
         "meander_stealth": {
           "total_attacks": 1252,
-          "detected": 1148,
-          "missed": 104,
+          "detected": 1139,
+          "missed": 113,
           "clean_steps": 4424,
-          "false_alarms": 132,
-          "detection_rate_pct": 91.69329073482429,
-          "false_alarm_rate_pct": 2.9837251356238697
+          "false_alarms": 131,
+          "detection_rate_pct": 90.97444089456869,
+          "false_alarm_rate_pct": 2.961121157323689
         }
       },
       "incident_early_detection": {
         "total_attack_incidents": 232,
-        "incidents_detected": 231,
-        "timely_detected_incidents": 182,
-        "late_detected_incidents": 49,
-        "missed_incidents": 1,
-        "incident_coverage_pct": 99.56896551724138,
-        "timely_coverage_pct": 78.44827586206897,
+        "incidents_detected": 232,
+        "timely_detected_incidents": 186,
+        "late_detected_incidents": 46,
+        "missed_incidents": 0,
+        "incident_coverage_pct": 100.0,
+        "timely_coverage_pct": 80.17241379310344,
         "clean_trajectories": 32,
         "false_alarm_trajectories": 7,
         "trajectory_false_alarm_rate_pct": 21.875,
-        "mean_lead_steps": 0.7878787878787878
+        "mean_lead_steps": 1.1982758620689655
       },
       "anti_shortcut_audits": {
         "majority_baseline_macro_f1": 0.3474361922280984,
         "raw_features_macro_f1": 0.9823079944394238,
-        "jepa_latents_macro_f1": 0.9718876262618397,
-        "representation_gain_f1": -0.010420368177584183,
-        "dynamic_transitions_f1": 0.9528222146551517,
-        "static_transitions_f1": 0.9817326490099437,
-        "knn_nonparametric_macro_f1": 0.9416551025352982,
-        "knn_nonparametric_bal_acc": 0.9407481283947858,
+        "jepa_latents_macro_f1": 0.9699421111826019,
+        "representation_gain_f1": -0.012365883256821975,
+        "dynamic_transitions_f1": 0.9489127568932739,
+        "static_transitions_f1": 0.9822096275840415,
+        "knn_nonparametric_macro_f1": 0.9440337867192448,
+        "knn_nonparametric_bal_acc": 0.9430276315809161,
         "passed_anti_shortcut_audit": true
       },
       "anticipation_gap": {
-        "anticipation_macro_f1": 0.9161174027812334,
-        "anticipation_auroc": 0.9754386570824255,
-        "delta_f1_vs_realtime": -0.05577022348060623,
-        "delta_auroc_vs_realtime": -0.018407447993787684
+        "anticipation_macro_f1": 0.9308577126302948,
+        "anticipation_auroc": 0.9780744086196329,
+        "delta_f1_vs_realtime": -0.039084398552307054,
+        "delta_auroc_vs_realtime": -0.014907274436099627
       }
     },
     "13": {
@@ -276,93 +276,93 @@
         "model_size_mb": 2.7802734375,
         "train_time_sec": 0.0,
         "epochs_trained": 10,
-        "gpu_mean_latency_ms": 1.3249142435193062,
-        "gpu_p50_latency_ms": 1.2395520210266113,
-        "gpu_p95_latency_ms": 2.1136894822120667,
-        "gpu_throughput_fps": 48305.013183343755,
+        "gpu_mean_latency_ms": 2.1995507216453554,
+        "gpu_p50_latency_ms": 1.9932159781455994,
+        "gpu_p95_latency_ms": 3.2394752979278563,
+        "gpu_throughput_fps": 29096.851175191514,
         "gpu_peak_vram_mb": 42.1630859375,
-        "cpu_mean_latency_ms": 4.322636000288185,
-        "cpu_p50_latency_ms": 4.25474999792641
+        "cpu_mean_latency_ms": 6.1059680007747374,
+        "cpu_p50_latency_ms": 6.021649998729117
       },
       "latent_geometry": {
-        "effective_rank": 11.031251375489763,
-        "effective_rank_fraction": 0.17236330274202755,
-        "median_std": 1.0149688720703125,
+        "effective_rank": 13.635174015451833,
+        "effective_rank_fraction": 0.2130495939914349,
+        "median_std": 1.0185717344284058,
         "near_constant_fraction": 0.0,
-        "mean_pairwise_cosine_sim": 0.08025235391641641,
-        "wang_isola_uniformity": -2.779606819152832,
+        "mean_pairwise_cosine_sim": 0.06450621715465465,
+        "wang_isola_uniformity": -2.9628026485443115,
         "is_collapsed": false
       },
       "operational_detection": {
         "total_samples": 11352,
         "total_attacks": 5308,
-        "attacks_detected": 5150,
-        "attacks_missed": 158,
+        "attacks_detected": 5113,
+        "attacks_missed": 195,
         "clean_steps": 6044,
-        "clean_correct": 5849,
-        "false_alarms": 195,
-        "attack_detection_rate_pct": 97.02336096458176,
-        "false_alarm_rate_pct": 3.2263401720714757,
-        "precision_pct": 96.35173058933583,
-        "macro_f1": 0.9687858096565612,
+        "clean_correct": 5888,
+        "false_alarms": 156,
+        "attack_detection_rate_pct": 96.32629992464204,
+        "false_alarm_rate_pct": 2.5810721376571806,
+        "precision_pct": 97.03928639210476,
+        "macro_f1": 0.9689355537042303,
         "macro_f1_ci_95": [
-          0.9654859309979023,
-          0.9718330351172704
+          0.9654688078744913,
+          0.9720341903501618
         ],
-        "balanced_accuracy": 0.9689851039625514,
-        "auroc": 0.9927031273299995,
-        "pr_auc": 0.9878494223913048,
-        "fpr_at_95_recall": 0.01869622766379881
+        "balanced_accuracy": 0.9687261389349243,
+        "auroc": 0.9930451307343235,
+        "pr_auc": 0.9889659234690178,
+        "fpr_at_95_recall": 0.01770350761085374
       },
       "adversary_policy_breakdown": {
         "bline_targeted": {
           "total_attacks": 4056,
-          "detected": 4020,
-          "missed": 36,
+          "detected": 4015,
+          "missed": 41,
           "clean_steps": 1620,
-          "false_alarms": 64,
-          "detection_rate_pct": 99.11242603550295,
-          "false_alarm_rate_pct": 3.950617283950617
+          "false_alarms": 60,
+          "detection_rate_pct": 98.98915187376726,
+          "false_alarm_rate_pct": 3.7037037037037033
         },
         "meander_stealth": {
           "total_attacks": 1252,
-          "detected": 1130,
-          "missed": 122,
+          "detected": 1098,
+          "missed": 154,
           "clean_steps": 4424,
-          "false_alarms": 131,
-          "detection_rate_pct": 90.2555910543131,
-          "false_alarm_rate_pct": 2.961121157323689
+          "false_alarms": 96,
+          "detection_rate_pct": 87.69968051118211,
+          "false_alarm_rate_pct": 2.1699819168173597
         }
       },
       "incident_early_detection": {
         "total_attack_incidents": 232,
-        "incidents_detected": 231,
-        "timely_detected_incidents": 180,
-        "late_detected_incidents": 51,
-        "missed_incidents": 1,
-        "incident_coverage_pct": 99.56896551724138,
-        "timely_coverage_pct": 77.58620689655173,
+        "incidents_detected": 230,
+        "timely_detected_incidents": 147,
+        "late_detected_incidents": 83,
+        "missed_incidents": 2,
+        "incident_coverage_pct": 99.13793103448276,
+        "timely_coverage_pct": 63.36206896551724,
         "clean_trajectories": 32,
-        "false_alarm_trajectories": 7,
-        "trajectory_false_alarm_rate_pct": 21.875,
-        "mean_lead_steps": 0.9913419913419913
+        "false_alarm_trajectories": 6,
+        "trajectory_false_alarm_rate_pct": 18.75,
+        "mean_lead_steps": 0.43478260869565216
       },
       "anti_shortcut_audits": {
         "majority_baseline_macro_f1": 0.3474361922280984,
         "raw_features_macro_f1": 0.9824849144950296,
-        "jepa_latents_macro_f1": 0.9687858096565612,
-        "representation_gain_f1": -0.013699104838468368,
-        "dynamic_transitions_f1": 0.9509324181156666,
-        "static_transitions_f1": 0.9758295220989872,
-        "knn_nonparametric_macro_f1": 0.9250147826516866,
-        "knn_nonparametric_bal_acc": 0.924277852891905,
+        "jepa_latents_macro_f1": 0.9689355537042303,
+        "representation_gain_f1": -0.01354936079079927,
+        "dynamic_transitions_f1": 0.9543336854372824,
+        "static_transitions_f1": 0.9619812145041503,
+        "knn_nonparametric_macro_f1": 0.9238720016480688,
+        "knn_nonparametric_bal_acc": 0.9231794646343794,
         "passed_anti_shortcut_audit": true
       },
       "anticipation_gap": {
-        "anticipation_macro_f1": 0.9235114518641272,
-        "anticipation_auroc": 0.9783625492931265,
-        "delta_f1_vs_realtime": -0.04527435779243405,
-        "delta_auroc_vs_realtime": -0.014340578036873053
+        "anticipation_macro_f1": 0.9293343563417793,
+        "anticipation_auroc": 0.9763021439860514,
+        "delta_f1_vs_realtime": -0.039601197362451046,
+        "delta_auroc_vs_realtime": -0.016742986748272126
       }
     },
     "25": {
@@ -404,93 +404,93 @@
         "model_size_mb": 2.8740234375,
         "train_time_sec": 0.0,
         "epochs_trained": 10,
-        "gpu_mean_latency_ms": 1.5182966363430024,
-        "gpu_p50_latency_ms": 1.3480960130691528,
-        "gpu_p95_latency_ms": 2.3371775031089776,
-        "gpu_throughput_fps": 42152.5006827069,
+        "gpu_mean_latency_ms": 2.3268336135149004,
+        "gpu_p50_latency_ms": 1.9348480105400085,
+        "gpu_p95_latency_ms": 3.6656640052795404,
+        "gpu_throughput_fps": 27505.18972575869,
         "gpu_peak_vram_mb": 42.5029296875,
-        "cpu_mean_latency_ms": 4.503694000013638,
-        "cpu_p50_latency_ms": 4.362800005765166
+        "cpu_mean_latency_ms": 6.152420000580605,
+        "cpu_p50_latency_ms": 6.052799995813984
       },
       "latent_geometry": {
-        "effective_rank": 11.260879674435245,
-        "effective_rank_fraction": 0.1759512449130507,
-        "median_std": 0.9486910104751587,
+        "effective_rank": 13.152721363366489,
+        "effective_rank_fraction": 0.20551127130260138,
+        "median_std": 1.0118684768676758,
         "near_constant_fraction": 0.0,
-        "mean_pairwise_cosine_sim": 0.08533369306806807,
-        "wang_isola_uniformity": -2.777953624725342,
+        "mean_pairwise_cosine_sim": 0.08268234640890891,
+        "wang_isola_uniformity": -2.870584011077881,
         "is_collapsed": false
       },
       "operational_detection": {
         "total_samples": 11352,
         "total_attacks": 5308,
-        "attacks_detected": 5142,
-        "attacks_missed": 166,
+        "attacks_detected": 5176,
+        "attacks_missed": 132,
         "clean_steps": 6044,
-        "clean_correct": 5868,
-        "false_alarms": 176,
-        "attack_detection_rate_pct": 96.87264506405425,
-        "false_alarm_rate_pct": 2.911978821972204,
-        "precision_pct": 96.69048514479127,
-        "macro_f1": 0.9697494237765085,
+        "clean_correct": 5844,
+        "false_alarms": 200,
+        "attack_detection_rate_pct": 97.51318764129616,
+        "false_alarm_rate_pct": 3.3090668431502315,
+        "precision_pct": 96.27976190476191,
+        "macro_f1": 0.970652431894677,
         "macro_f1_ci_95": [
-          0.966555168724176,
-          0.9730540771873092
+          0.967278479854634,
+          0.9733525456712689
         ],
-        "balanced_accuracy": 0.9698033312104102,
-        "auroc": 0.9926534102838915,
-        "pr_auc": 0.9906947095150527,
-        "fpr_at_95_recall": 0.016379880873593648
+        "balanced_accuracy": 0.9710206039907296,
+        "auroc": 0.9928891220723985,
+        "pr_auc": 0.9893264657401588,
+        "fpr_at_95_recall": 0.021674387822634016
       },
       "adversary_policy_breakdown": {
         "bline_targeted": {
           "total_attacks": 4056,
-          "detected": 4014,
-          "missed": 42,
+          "detected": 4022,
+          "missed": 34,
           "clean_steps": 1620,
-          "false_alarms": 65,
-          "detection_rate_pct": 98.96449704142012,
-          "false_alarm_rate_pct": 4.012345679012346
+          "false_alarms": 64,
+          "detection_rate_pct": 99.16173570019724,
+          "false_alarm_rate_pct": 3.950617283950617
         },
         "meander_stealth": {
           "total_attacks": 1252,
-          "detected": 1128,
-          "missed": 124,
+          "detected": 1154,
+          "missed": 98,
           "clean_steps": 4424,
-          "false_alarms": 111,
-          "detection_rate_pct": 90.09584664536742,
-          "false_alarm_rate_pct": 2.5090415913200723
+          "false_alarms": 136,
+          "detection_rate_pct": 92.17252396166134,
+          "false_alarm_rate_pct": 3.074141048824593
         }
       },
       "incident_early_detection": {
         "total_attack_incidents": 232,
-        "incidents_detected": 231,
-        "timely_detected_incidents": 148,
-        "late_detected_incidents": 83,
-        "missed_incidents": 1,
-        "incident_coverage_pct": 99.56896551724138,
-        "timely_coverage_pct": 63.793103448275865,
+        "incidents_detected": 232,
+        "timely_detected_incidents": 176,
+        "late_detected_incidents": 56,
+        "missed_incidents": 0,
+        "incident_coverage_pct": 100.0,
+        "timely_coverage_pct": 75.86206896551724,
         "clean_trajectories": 32,
-        "false_alarm_trajectories": 8,
-        "trajectory_false_alarm_rate_pct": 25.0,
-        "mean_lead_steps": 0.5974025974025974
+        "false_alarm_trajectories": 5,
+        "trajectory_false_alarm_rate_pct": 15.625,
+        "mean_lead_steps": 0.9094827586206896
       },
       "anti_shortcut_audits": {
         "majority_baseline_macro_f1": 0.3474361922280984,
         "raw_features_macro_f1": 0.9823079944394238,
-        "jepa_latents_macro_f1": 0.9697494237765085,
-        "representation_gain_f1": -0.012558570662915325,
-        "dynamic_transitions_f1": 0.9516959120895481,
-        "static_transitions_f1": 0.9792076474146025,
-        "knn_nonparametric_macro_f1": 0.9332402232569892,
-        "knn_nonparametric_bal_acc": 0.9334348288387047,
+        "jepa_latents_macro_f1": 0.970652431894677,
+        "representation_gain_f1": -0.011655562544746867,
+        "dynamic_transitions_f1": 0.9522581254058293,
+        "static_transitions_f1": 0.9842855379175213,
+        "knn_nonparametric_macro_f1": 0.9204144729001185,
+        "knn_nonparametric_bal_acc": 0.9205791540259649,
         "passed_anti_shortcut_audit": true
       },
       "anticipation_gap": {
-        "anticipation_macro_f1": 0.9213741484816793,
-        "anticipation_auroc": 0.979128815214426,
-        "delta_f1_vs_realtime": -0.04837527529482921,
-        "delta_auroc_vs_realtime": -0.013524595069465573
+        "anticipation_macro_f1": 0.9218793879091741,
+        "anticipation_auroc": 0.9762193549738493,
+        "delta_f1_vs_realtime": -0.04877304398550286,
+        "delta_auroc_vs_realtime": -0.016669767098549282
       }
     },
     "50": {
@@ -557,93 +557,93 @@
         "model_size_mb": 3.0693359375,
         "train_time_sec": 0.0,
         "epochs_trained": 10,
-        "gpu_mean_latency_ms": 1.9525569581985474,
-        "gpu_p50_latency_ms": 1.7756159901618958,
-        "gpu_p95_latency_ms": 2.8632447123527522,
-        "gpu_throughput_fps": 32777.53293253334,
+        "gpu_mean_latency_ms": 2.221002716422081,
+        "gpu_p50_latency_ms": 1.9563519954681396,
+        "gpu_p95_latency_ms": 3.2654448628425596,
+        "gpu_throughput_fps": 28815.813473249884,
         "gpu_peak_vram_mb": 43.2109375,
-        "cpu_mean_latency_ms": 5.2514900022652,
-        "cpu_p50_latency_ms": 5.182200002309401
+        "cpu_mean_latency_ms": 6.03519799944479,
+        "cpu_p50_latency_ms": 5.825849999382626
       },
       "latent_geometry": {
-        "effective_rank": 12.54912181427654,
-        "effective_rank_fraction": 0.19608002834807095,
-        "median_std": 1.0020090341567993,
+        "effective_rank": 13.23727430546851,
+        "effective_rank_fraction": 0.20683241102294547,
+        "median_std": 0.9973306655883789,
         "near_constant_fraction": 0.0,
-        "mean_pairwise_cosine_sim": 0.1107752127127127,
-        "wang_isola_uniformity": -2.8040273189544678,
+        "mean_pairwise_cosine_sim": 0.08156422047047047,
+        "wang_isola_uniformity": -2.8823843002319336,
         "is_collapsed": false
       },
       "operational_detection": {
         "total_samples": 11352,
         "total_attacks": 5308,
-        "attacks_detected": 5051,
-        "attacks_missed": 257,
+        "attacks_detected": 5015,
+        "attacks_missed": 293,
         "clean_steps": 6044,
-        "clean_correct": 5913,
-        "false_alarms": 131,
-        "attack_detection_rate_pct": 95.15825169555389,
-        "false_alarm_rate_pct": 2.167438782263402,
-        "precision_pct": 97.47201852566577,
-        "macro_f1": 0.9656227839000175,
+        "clean_correct": 5801,
+        "false_alarms": 243,
+        "attack_detection_rate_pct": 94.4800301431801,
+        "false_alarm_rate_pct": 4.0205162144275315,
+        "precision_pct": 95.37847090148345,
+        "macro_f1": 0.9525562036953606,
         "macro_f1_ci_95": [
-          0.9620304339104403,
-          0.9689348019429431
+          0.9484754793752201,
+          0.9563581605504731
         ],
-        "balanced_accuracy": 0.9649540645664525,
-        "auroc": 0.9920083666775222,
-        "pr_auc": 0.9894613101319563,
-        "fpr_at_95_recall": 0.021178027796161483
+        "balanced_accuracy": 0.9522975696437629,
+        "auroc": 0.9882364481618595,
+        "pr_auc": 0.9843881778996599,
+        "fpr_at_95_recall": 0.04417604235605559
       },
       "adversary_policy_breakdown": {
         "bline_targeted": {
           "total_attacks": 4056,
-          "detected": 4010,
-          "missed": 46,
+          "detected": 4000,
+          "missed": 56,
           "clean_steps": 1620,
-          "false_alarms": 65,
-          "detection_rate_pct": 98.86587771203156,
-          "false_alarm_rate_pct": 4.012345679012346
+          "false_alarms": 133,
+          "detection_rate_pct": 98.61932938856016,
+          "false_alarm_rate_pct": 8.209876543209877
         },
         "meander_stealth": {
           "total_attacks": 1252,
-          "detected": 1041,
-          "missed": 211,
+          "detected": 1015,
+          "missed": 237,
           "clean_steps": 4424,
-          "false_alarms": 66,
-          "detection_rate_pct": 83.14696485623003,
-          "false_alarm_rate_pct": 1.4918625678119348
+          "false_alarms": 110,
+          "detection_rate_pct": 81.0702875399361,
+          "false_alarm_rate_pct": 2.4864376130198913
         }
       },
       "incident_early_detection": {
         "total_attack_incidents": 232,
-        "incidents_detected": 230,
-        "timely_detected_incidents": 135,
-        "late_detected_incidents": 95,
-        "missed_incidents": 2,
-        "incident_coverage_pct": 99.13793103448276,
-        "timely_coverage_pct": 58.189655172413794,
+        "incidents_detected": 229,
+        "timely_detected_incidents": 169,
+        "late_detected_incidents": 60,
+        "missed_incidents": 3,
+        "incident_coverage_pct": 98.70689655172413,
+        "timely_coverage_pct": 72.84482758620689,
         "clean_trajectories": 32,
-        "false_alarm_trajectories": 4,
-        "trajectory_false_alarm_rate_pct": 12.5,
-        "mean_lead_steps": 0.6391304347826087
+        "false_alarm_trajectories": 9,
+        "trajectory_false_alarm_rate_pct": 28.125,
+        "mean_lead_steps": 1.462882096069869
       },
       "anti_shortcut_audits": {
         "majority_baseline_macro_f1": 0.3474361922280984,
         "raw_features_macro_f1": 0.9816864525345114,
-        "jepa_latents_macro_f1": 0.9656227839000175,
-        "representation_gain_f1": -0.016063668634493822,
-        "dynamic_transitions_f1": 0.9465699536148601,
-        "static_transitions_f1": 0.9680375598819086,
-        "knn_nonparametric_macro_f1": 0.9253281759194982,
-        "knn_nonparametric_bal_acc": 0.9248128020739146,
-        "passed_anti_shortcut_audit": true
+        "jepa_latents_macro_f1": 0.9525562036953606,
+        "representation_gain_f1": -0.02913024883915072,
+        "dynamic_transitions_f1": 0.9309560748753674,
+        "static_transitions_f1": 0.9413006341874702,
+        "knn_nonparametric_macro_f1": 0.9147264814845983,
+        "knn_nonparametric_bal_acc": 0.9147455210396305,
+        "passed_anti_shortcut_audit": false
       },
       "anticipation_gap": {
-        "anticipation_macro_f1": 0.9175125334354197,
-        "anticipation_auroc": 0.9749379955184212,
-        "delta_f1_vs_realtime": -0.048110250464597826,
-        "delta_auroc_vs_realtime": -0.01707037115910104
+        "anticipation_macro_f1": 0.8845275824615721,
+        "anticipation_auroc": 0.9445969135159048,
+        "delta_f1_vs_realtime": -0.0680286212337885,
+        "delta_auroc_vs_realtime": -0.043639534645954714
       }
     },
     "100": {
@@ -760,93 +760,93 @@
         "model_size_mb": 3.4599609375,
         "train_time_sec": 0.0,
         "epochs_trained": 10,
-        "gpu_mean_latency_ms": 2.3737017667293547,
-        "gpu_p50_latency_ms": 2.15449595451355,
-        "gpu_p95_latency_ms": 3.6930559873580933,
-        "gpu_throughput_fps": 26962.106570019318,
+        "gpu_mean_latency_ms": 2.025199997425079,
+        "gpu_p50_latency_ms": 1.865727961063385,
+        "gpu_p95_latency_ms": 2.9699775457382196,
+        "gpu_throughput_fps": 31601.81714466333,
         "gpu_peak_vram_mb": 44.626953125,
-        "cpu_mean_latency_ms": 6.275007998046931,
-        "cpu_p50_latency_ms": 6.140299992694054
+        "cpu_mean_latency_ms": 6.372061999572907,
+        "cpu_p50_latency_ms": 6.341850006720051
       },
       "latent_geometry": {
-        "effective_rank": 11.43741099184399,
-        "effective_rank_fraction": 0.17870954674756234,
-        "median_std": 0.9498153924942017,
+        "effective_rank": 13.733868572358093,
+        "effective_rank_fraction": 0.2145916964430952,
+        "median_std": 1.0130538940429688,
         "near_constant_fraction": 0.0,
-        "mean_pairwise_cosine_sim": 0.12338318005505505,
-        "wang_isola_uniformity": -2.7000441551208496,
+        "mean_pairwise_cosine_sim": 0.07108394331831831,
+        "wang_isola_uniformity": -2.929764747619629,
         "is_collapsed": false
       },
       "operational_detection": {
         "total_samples": 11352,
         "total_attacks": 5308,
-        "attacks_detected": 5020,
-        "attacks_missed": 288,
+        "attacks_detected": 5070,
+        "attacks_missed": 238,
         "clean_steps": 6044,
-        "clean_correct": 5913,
-        "false_alarms": 131,
-        "attack_detection_rate_pct": 94.5742275810098,
-        "false_alarm_rate_pct": 2.167438782263402,
-        "precision_pct": 97.45680450397981,
-        "macro_f1": 0.9628603802492932,
+        "clean_correct": 5865,
+        "false_alarms": 179,
+        "attack_detection_rate_pct": 95.5162019593067,
+        "false_alarm_rate_pct": 2.961614824619457,
+        "precision_pct": 96.5898266336445,
+        "macro_f1": 0.9630853390103092,
         "macro_f1_ci_95": [
-          0.9588325584229684,
-          0.9661822834665159
+          0.9596939989154516,
+          0.966537057414091
         ],
-        "balanced_accuracy": 0.962033943993732,
-        "auroc": 0.9925413521141371,
-        "pr_auc": 0.9898861250553644,
-        "fpr_at_95_recall": 0.023494374586366645
+        "balanced_accuracy": 0.9627729356734362,
+        "auroc": 0.9913688714311577,
+        "pr_auc": 0.9883108088657475,
+        "fpr_at_95_recall": 0.026968894771674388
       },
       "adversary_policy_breakdown": {
         "bline_targeted": {
           "total_attacks": 4056,
-          "detected": 3984,
-          "missed": 72,
+          "detected": 4020,
+          "missed": 36,
           "clean_steps": 1620,
-          "false_alarms": 59,
-          "detection_rate_pct": 98.22485207100591,
-          "false_alarm_rate_pct": 3.641975308641975
+          "false_alarms": 79,
+          "detection_rate_pct": 99.11242603550295,
+          "false_alarm_rate_pct": 4.876543209876543
         },
         "meander_stealth": {
           "total_attacks": 1252,
-          "detected": 1036,
-          "missed": 216,
+          "detected": 1050,
+          "missed": 202,
           "clean_steps": 4424,
-          "false_alarms": 72,
-          "detection_rate_pct": 82.74760383386581,
-          "false_alarm_rate_pct": 1.62748643761302
+          "false_alarms": 100,
+          "detection_rate_pct": 83.86581469648561,
+          "false_alarm_rate_pct": 2.2603978300180834
         }
       },
       "incident_early_detection": {
         "total_attack_incidents": 232,
-        "incidents_detected": 231,
-        "timely_detected_incidents": 137,
-        "late_detected_incidents": 94,
-        "missed_incidents": 1,
-        "incident_coverage_pct": 99.56896551724138,
-        "timely_coverage_pct": 59.05172413793104,
+        "incidents_detected": 227,
+        "timely_detected_incidents": 160,
+        "late_detected_incidents": 67,
+        "missed_incidents": 5,
+        "incident_coverage_pct": 97.84482758620689,
+        "timely_coverage_pct": 68.96551724137932,
         "clean_trajectories": 32,
-        "false_alarm_trajectories": 8,
-        "trajectory_false_alarm_rate_pct": 25.0,
-        "mean_lead_steps": 0.18181818181818182
+        "false_alarm_trajectories": 6,
+        "trajectory_false_alarm_rate_pct": 18.75,
+        "mean_lead_steps": 0.7797356828193832
       },
       "anti_shortcut_audits": {
         "majority_baseline_macro_f1": 0.3474361922280984,
         "raw_features_macro_f1": 0.9821286010872239,
-        "jepa_latents_macro_f1": 0.9628603802492932,
-        "representation_gain_f1": -0.019268220837930672,
-        "dynamic_transitions_f1": 0.9453831521787088,
-        "static_transitions_f1": 0.9532906702841109,
-        "knn_nonparametric_macro_f1": 0.9053659216327337,
-        "knn_nonparametric_bal_acc": 0.9033117849161412,
+        "jepa_latents_macro_f1": 0.9630853390103092,
+        "representation_gain_f1": -0.019043262076914647,
+        "dynamic_transitions_f1": 0.9444923217649648,
+        "static_transitions_f1": 0.9606695589858447,
+        "knn_nonparametric_macro_f1": 0.9272236599973056,
+        "knn_nonparametric_bal_acc": 0.9260616818039227,
         "passed_anti_shortcut_audit": true
       },
       "anticipation_gap": {
-        "anticipation_macro_f1": 0.897369720135901,
-        "anticipation_auroc": 0.9698359044475156,
-        "delta_f1_vs_realtime": -0.06549066011339222,
-        "delta_auroc_vs_realtime": -0.022705447666621525
+        "anticipation_macro_f1": 0.910966647922888,
+        "anticipation_auroc": 0.9685374011830848,
+        "delta_f1_vs_realtime": -0.05211869108742129,
+        "delta_auroc_vs_realtime": -0.02283147024807286
       }
     },
     "250": {
@@ -1113,93 +1113,93 @@
         "model_size_mb": 4.6318359375,
         "train_time_sec": 0.0,
         "epochs_trained": 10,
-        "gpu_mean_latency_ms": 2.093817757964134,
-        "gpu_p50_latency_ms": 1.8478240370750427,
-        "gpu_p95_latency_ms": 3.169024038314819,
-        "gpu_throughput_fps": 30566.174996160426,
+        "gpu_mean_latency_ms": 2.362424159646034,
+        "gpu_p50_latency_ms": 2.1201919317245483,
+        "gpu_p95_latency_ms": 3.6710096478462217,
+        "gpu_throughput_fps": 27090.816752225066,
         "gpu_peak_vram_mb": 48.875,
-        "cpu_mean_latency_ms": 8.028581999533344,
-        "cpu_p50_latency_ms": 7.616649992996827
+        "cpu_mean_latency_ms": 7.089448000479024,
+        "cpu_p50_latency_ms": 6.876549996377435
       },
       "latent_geometry": {
-        "effective_rank": 11.042071465813876,
-        "effective_rank_fraction": 0.17253236665334182,
-        "median_std": 0.9365944862365723,
+        "effective_rank": 13.24005188751363,
+        "effective_rank_fraction": 0.20687581074240047,
+        "median_std": 1.0213875770568848,
         "near_constant_fraction": 0.0,
-        "mean_pairwise_cosine_sim": 0.11307358921421422,
-        "wang_isola_uniformity": -2.7078864574432373,
+        "mean_pairwise_cosine_sim": 0.08312311530280281,
+        "wang_isola_uniformity": -2.8959057331085205,
         "is_collapsed": false
       },
       "operational_detection": {
         "total_samples": 11352,
         "total_attacks": 5308,
-        "attacks_detected": 5110,
-        "attacks_missed": 198,
+        "attacks_detected": 5146,
+        "attacks_missed": 162,
         "clean_steps": 6044,
-        "clean_correct": 5799,
-        "false_alarms": 245,
-        "attack_detection_rate_pct": 96.26978146194423,
-        "false_alarm_rate_pct": 4.053606882859033,
-        "precision_pct": 95.42483660130719,
-        "macro_f1": 0.9608317522589964,
+        "clean_correct": 5823,
+        "false_alarms": 221,
+        "attack_detection_rate_pct": 96.948003014318,
+        "false_alarm_rate_pct": 3.656518861681006,
+        "precision_pct": 95.88224333892305,
+        "macro_f1": 0.9661410295922247,
         "macro_f1_ci_95": [
-          0.9572786814365044,
-          0.9645198822839065
+          0.9627085604705181,
+          0.9693502657109495
         ],
-        "balanced_accuracy": 0.9610808728954261,
-        "auroc": 0.9906862049566678,
-        "pr_auc": 0.9870430744381129,
-        "fpr_at_95_recall": 0.0329252150893448
+        "balanced_accuracy": 0.9664574207631851,
+        "auroc": 0.9922231941896079,
+        "pr_auc": 0.9886187451003052,
+        "fpr_at_95_recall": 0.022170747849106553
       },
       "adversary_policy_breakdown": {
         "bline_targeted": {
           "total_attacks": 4056,
-          "detected": 4019,
-          "missed": 37,
+          "detected": 4020,
+          "missed": 36,
           "clean_steps": 1620,
-          "false_alarms": 82,
-          "detection_rate_pct": 99.08777120315581,
-          "false_alarm_rate_pct": 5.061728395061729
+          "false_alarms": 65,
+          "detection_rate_pct": 99.11242603550295,
+          "false_alarm_rate_pct": 4.012345679012346
         },
         "meander_stealth": {
           "total_attacks": 1252,
-          "detected": 1091,
-          "missed": 161,
+          "detected": 1126,
+          "missed": 126,
           "clean_steps": 4424,
-          "false_alarms": 163,
-          "detection_rate_pct": 87.1405750798722,
-          "false_alarm_rate_pct": 3.684448462929476
+          "false_alarms": 156,
+          "detection_rate_pct": 89.93610223642172,
+          "false_alarm_rate_pct": 3.52622061482821
         }
       },
       "incident_early_detection": {
         "total_attack_incidents": 232,
-        "incidents_detected": 229,
-        "timely_detected_incidents": 181,
-        "late_detected_incidents": 48,
-        "missed_incidents": 3,
-        "incident_coverage_pct": 98.70689655172413,
-        "timely_coverage_pct": 78.01724137931035,
+        "incidents_detected": 232,
+        "timely_detected_incidents": 163,
+        "late_detected_incidents": 69,
+        "missed_incidents": 0,
+        "incident_coverage_pct": 100.0,
+        "timely_coverage_pct": 70.25862068965517,
         "clean_trajectories": 32,
-        "false_alarm_trajectories": 6,
-        "trajectory_false_alarm_rate_pct": 18.75,
-        "mean_lead_steps": 1.2358078602620088
+        "false_alarm_trajectories": 3,
+        "trajectory_false_alarm_rate_pct": 9.375,
+        "mean_lead_steps": 0.8017241379310345
       },
       "anti_shortcut_audits": {
         "majority_baseline_macro_f1": 0.3474361922280984,
         "raw_features_macro_f1": 0.9822197376674303,
-        "jepa_latents_macro_f1": 0.9608317522589964,
-        "representation_gain_f1": -0.021387985408433896,
-        "dynamic_transitions_f1": 0.9408863240351928,
-        "static_transitions_f1": 0.9601998582241431,
-        "knn_nonparametric_macro_f1": 0.9240545200944392,
-        "knn_nonparametric_bal_acc": 0.923812788109503,
-        "passed_anti_shortcut_audit": false
+        "jepa_latents_macro_f1": 0.9661410295922247,
+        "representation_gain_f1": -0.016078708075205617,
+        "dynamic_transitions_f1": 0.9489519258134785,
+        "static_transitions_f1": 0.9652983226206197,
+        "knn_nonparametric_macro_f1": 0.9202590709045914,
+        "knn_nonparametric_bal_acc": 0.9200720089851014,
+        "passed_anti_shortcut_audit": true
       },
       "anticipation_gap": {
-        "anticipation_macro_f1": 0.9100558776790522,
-        "anticipation_auroc": 0.9682780932792778,
-        "delta_f1_vs_realtime": -0.05077587457994426,
-        "delta_auroc_vs_realtime": -0.022408111677389986
+        "anticipation_macro_f1": 0.9058828755880244,
+        "anticipation_auroc": 0.9660437562372295,
+        "delta_f1_vs_realtime": -0.060258154004200315,
+        "delta_auroc_vs_realtime": -0.026179437952378426
       }
     },
     "500": {
@@ -1716,93 +1716,93 @@
         "model_size_mb": 6.5849609375,
         "train_time_sec": 0.0,
         "epochs_trained": 10,
-        "gpu_mean_latency_ms": 2.289090402722359,
-        "gpu_p50_latency_ms": 2.0891199111938477,
-        "gpu_p95_latency_ms": 3.2578047752380352,
-        "gpu_throughput_fps": 27958.70356360167,
+        "gpu_mean_latency_ms": 2.1543238377571106,
+        "gpu_p50_latency_ms": 1.9502080082893372,
+        "gpu_p95_latency_ms": 3.176606500148773,
+        "gpu_throughput_fps": 29707.69708728242,
         "gpu_peak_vram_mb": 55.955078125,
-        "cpu_mean_latency_ms": 15.177405999565963,
-        "cpu_p50_latency_ms": 15.154899992921855
+        "cpu_mean_latency_ms": 11.074969998735469,
+        "cpu_p50_latency_ms": 11.160449997987598
       },
       "latent_geometry": {
-        "effective_rank": 11.908477911755357,
-        "effective_rank_fraction": 0.18606996737117745,
-        "median_std": 0.9820610284805298,
+        "effective_rank": 12.745969829746322,
+        "effective_rank_fraction": 0.19915577858978628,
+        "median_std": 0.9842612743377686,
         "near_constant_fraction": 0.0,
-        "mean_pairwise_cosine_sim": 0.06340091654154154,
-        "wang_isola_uniformity": -2.884246826171875,
+        "mean_pairwise_cosine_sim": 0.05049129598348348,
+        "wang_isola_uniformity": -2.971773386001587,
         "is_collapsed": false
       },
       "operational_detection": {
         "total_samples": 11352,
         "total_attacks": 5308,
-        "attacks_detected": 5180,
-        "attacks_missed": 128,
+        "attacks_detected": 5178,
+        "attacks_missed": 130,
         "clean_steps": 6044,
-        "clean_correct": 5819,
-        "false_alarms": 225,
-        "attack_detection_rate_pct": 97.5885455915599,
-        "false_alarm_rate_pct": 3.7227001985440107,
-        "precision_pct": 95.83718778908418,
-        "macro_f1": 0.9688053167664417,
+        "clean_correct": 5769,
+        "false_alarms": 275,
+        "attack_detection_rate_pct": 97.55086661642804,
+        "false_alarm_rate_pct": 4.549966909331569,
+        "precision_pct": 94.9569044562626,
+        "macro_f1": 0.9642265074688825,
         "macro_f1_ci_95": [
-          0.9654574382489592,
-          0.971916377163307
+          0.9606319866599055,
+          0.9676772766294067
         ],
-        "balanced_accuracy": 0.9693292269650795,
-        "auroc": 0.9928504394051758,
-        "pr_auc": 0.9896020078637033,
-        "fpr_at_95_recall": 0.017207147584381206
+        "balanced_accuracy": 0.9650044985354823,
+        "auroc": 0.9921298695275091,
+        "pr_auc": 0.9878077529590149,
+        "fpr_at_95_recall": 0.02382528127068167
       },
       "adversary_policy_breakdown": {
         "bline_targeted": {
           "total_attacks": 4056,
-          "detected": 4022,
-          "missed": 34,
+          "detected": 4029,
+          "missed": 27,
           "clean_steps": 1620,
-          "false_alarms": 68,
-          "detection_rate_pct": 99.16173570019724,
-          "false_alarm_rate_pct": 4.197530864197531
+          "false_alarms": 128,
+          "detection_rate_pct": 99.33431952662723,
+          "false_alarm_rate_pct": 7.901234567901234
         },
         "meander_stealth": {
           "total_attacks": 1252,
-          "detected": 1158,
-          "missed": 94,
+          "detected": 1149,
+          "missed": 103,
           "clean_steps": 4424,
-          "false_alarms": 157,
-          "detection_rate_pct": 92.49201277955271,
-          "false_alarm_rate_pct": 3.5488245931283906
+          "false_alarms": 147,
+          "detection_rate_pct": 91.77316293929712,
+          "false_alarm_rate_pct": 3.322784810126582
         }
       },
       "incident_early_detection": {
         "total_attack_incidents": 232,
         "incidents_detected": 232,
-        "timely_detected_incidents": 200,
-        "late_detected_incidents": 32,
+        "timely_detected_incidents": 184,
+        "late_detected_incidents": 48,
         "missed_incidents": 0,
         "incident_coverage_pct": 100.0,
-        "timely_coverage_pct": 86.20689655172413,
+        "timely_coverage_pct": 79.3103448275862,
         "clean_trajectories": 32,
-        "false_alarm_trajectories": 3,
-        "trajectory_false_alarm_rate_pct": 9.375,
-        "mean_lead_steps": 1.5905172413793103
+        "false_alarm_trajectories": 10,
+        "trajectory_false_alarm_rate_pct": 31.25,
+        "mean_lead_steps": 1.3577586206896552
       },
       "anti_shortcut_audits": {
         "majority_baseline_macro_f1": 0.3186074429771909,
         "raw_features_macro_f1": 0.9824861116652038,
-        "jepa_latents_macro_f1": 0.9688053167664417,
-        "representation_gain_f1": -0.013680794898762172,
-        "dynamic_transitions_f1": 0.9516189904836134,
-        "static_transitions_f1": 0.9744867177711531,
-        "knn_nonparametric_macro_f1": 0.9304768451513624,
-        "knn_nonparametric_bal_acc": 0.9311431691334633,
+        "jepa_latents_macro_f1": 0.9642265074688825,
+        "representation_gain_f1": -0.018259604196321333,
+        "dynamic_transitions_f1": 0.9422287832129769,
+        "static_transitions_f1": 0.9817046144035356,
+        "knn_nonparametric_macro_f1": 0.925348932013779,
+        "knn_nonparametric_bal_acc": 0.9259779576748656,
         "passed_anti_shortcut_audit": true
       },
       "anticipation_gap": {
-        "anticipation_macro_f1": 0.9231455863222102,
-        "anticipation_auroc": 0.9739711158612276,
-        "delta_f1_vs_realtime": -0.04565973044423144,
-        "delta_auroc_vs_realtime": -0.018879323543948168
+        "anticipation_macro_f1": 0.9345590355814555,
+        "anticipation_auroc": 0.9833500573787702,
+        "delta_f1_vs_realtime": -0.02966747188742702,
+        "delta_auroc_vs_realtime": -0.008779812148738908
       }
     }
   }

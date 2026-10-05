@@ -18,6 +18,7 @@ Provides:
 
 from typing import Any
 import numpy as np
+from sklearn.cluster import KMeans
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     average_precision_score,
@@ -36,18 +37,95 @@ from cyber_jepa.evaluation.detection_optimization import (
 from cyber_jepa.evaluation.localization_probes import evaluate_multi_host_localization, MITRE_TIERS
 
 
+def compute_latent_trajectory_velocity(
+    latents: np.ndarray,
+    trajectory_ids: list[str] | np.ndarray | None = None,
+    t_contexts: np.ndarray | None = None,
+    metric: str = "cosine",
+) -> np.ndarray:
+    """
+    Compute causal within-trajectory latent velocity v_t = ||Delta z_t|| or 1 - cos(z_t, z_{t-1}).
+
+    Strict Zero-Leakage & Causality Guarantees:
+    - Velocity is strictly computed between consecutive timesteps (t-1 -> t) WITHIN the same episode/trajectory.
+    - No cross-episode transitions are ever computed (first step of each trajectory has velocity = 0.0).
+    - Uses only past and current representations; future states (t+1, t+2) are strictly unreferenced.
+    - If trajectory metadata is unavailable, returns a zero vector without raising errors.
+
+    Args:
+        latents: [N, D] latent representations (unnormalized or normalized).
+        trajectory_ids: Optional [N] episode/trajectory identifiers.
+        t_contexts: Optional [N] context timesteps (0, 1, 2, ...).
+        metric: Distance metric for velocity ("cosine" in [0, 2] or "euclidean"). Default: "cosine".
+
+    Returns:
+        [N] array of dynamic drift velocities v_t.
+    """
+    n_samples = len(latents)
+    if n_samples == 0:
+        return np.zeros(0, dtype=np.float32)
+
+    if trajectory_ids is None or t_contexts is None:
+        return np.zeros(n_samples, dtype=np.float32)
+
+    traj_arr = np.asarray(trajectory_ids)
+    t_arr = np.asarray(t_contexts)
+
+    if len(traj_arr) != n_samples or len(t_arr) != n_samples:
+        return np.zeros(n_samples, dtype=np.float32)
+
+    # Normalize latents to unit sphere
+    norms = np.linalg.norm(latents, axis=1, keepdims=True)
+    norm_latents = latents / np.maximum(1e-12, norms)
+
+    velocities = np.zeros(n_samples, dtype=np.float32)
+
+    # Group sample indices by trajectory
+    traj_to_indices: dict[Any, list[int]] = {}
+    for idx, tid in enumerate(traj_arr):
+        if tid not in traj_to_indices:
+            traj_to_indices[tid] = []
+        traj_to_indices[tid].append(idx)
+
+    for tid, indices in traj_to_indices.items():
+        if len(indices) <= 1:
+            continue
+        # Sort indices causally by context timestep t
+        sorted_indices = sorted(indices, key=lambda i: t_arr[i])
+
+        curr_idx = sorted_indices[1:]
+        prev_idx = sorted_indices[:-1]
+
+        curr_z = norm_latents[curr_idx]
+        prev_z = norm_latents[prev_idx]
+
+        if metric == "cosine":
+            cos_sim = np.sum(curr_z * prev_z, axis=1)
+            v = np.clip(1.0 - cos_sim, 0.0, 2.0)
+        else:
+            v = np.linalg.norm(curr_z - prev_z, axis=1)
+
+        velocities[curr_idx] = v.astype(np.float32)
+
+    return velocities
+
+
 def evaluate_zero_label_latent_anomaly(
     clean_reference_latents: np.ndarray,
     test_latents: np.ndarray,
     test_labels: np.ndarray,
+    num_clusters: int = 1,
+    random_state: int = 1001,
 ) -> dict[str, Any]:
     """
-    Evaluate emergent zero-label anomaly detection using latent distance from clean centroid.
+    Evaluate emergent zero-label anomaly detection using latent distance from clean centroid(s).
 
     Args:
         clean_reference_latents: [N_clean, D] known clean baseline states (e.g. t <= 5 in training)
         test_latents: [N_test, D] test latent representations
         test_labels: [N_test] ground truth binary attack labels
+        num_clusters: Number of K-Means clean baseline clusters (1 = single centroid)
+        random_state: Random seed for K-Means clustering
 
     Returns:
         Dictionary with zero-label AUROC, PR-AUC, and operating metrics.
@@ -55,16 +133,27 @@ def evaluate_zero_label_latent_anomaly(
     if len(clean_reference_latents) == 0 or len(test_latents) == 0:
         return {}
 
-    # Compute reference centroid
-    centroid = np.mean(clean_reference_latents, axis=0)
-
-    # 1. Cosine Distance: 1 - (z . c) / (||z|| * ||c||)
     norm_test = test_latents / np.maximum(1e-12, np.linalg.norm(test_latents, axis=1, keepdims=True))
-    norm_c = centroid / max(1e-12, np.linalg.norm(centroid))
-    cosine_dist = 1.0 - (norm_test @ norm_c)
+    norm_clean = clean_reference_latents / np.maximum(1e-12, np.linalg.norm(clean_reference_latents, axis=1, keepdims=True))
 
-    # 2. Euclidean Distance: ||z - c||_2
-    euclidean_dist = np.linalg.norm(test_latents - centroid, axis=1)
+    if num_clusters > 1 and len(clean_reference_latents) >= num_clusters:
+        kmeans = KMeans(n_clusters=num_clusters, random_state=random_state, n_init=10)
+        kmeans.fit(norm_clean)
+        centers = kmeans.cluster_centers_
+        norm_centers = centers / np.maximum(1e-12, np.linalg.norm(centers, axis=1, keepdims=True))
+
+        # Cosine distance: 1.0 - max_k (z . c_k)
+        test_sims = norm_test @ norm_centers.T
+        cosine_dist = np.clip(1.0 - np.max(test_sims, axis=1), 0.0, 2.0)
+
+        # Euclidean distance: min_k ||z - c_k||_2
+        diffs = test_latents[:, np.newaxis, :] - centers[np.newaxis, :, :]
+        euclidean_dist = np.min(np.linalg.norm(diffs, axis=2), axis=1)
+    else:
+        centroid = np.mean(clean_reference_latents, axis=0)
+        norm_c = centroid / max(1e-12, np.linalg.norm(centroid))
+        cosine_dist = np.clip(1.0 - (norm_test @ norm_c), 0.0, 2.0)
+        euclidean_dist = np.linalg.norm(test_latents - centroid, axis=1)
 
     has_both = len(np.unique(test_labels)) > 1
     cos_auroc = float(roc_auc_score(test_labels, cosine_dist)) if has_both else 0.5
@@ -95,6 +184,7 @@ def evaluate_zero_label_latent_anomaly(
             "clean_mean_distance": float(np.mean(euclidean_dist[test_labels == 0])) if np.sum(test_labels == 0) > 0 else 0.0,
             "attack_mean_distance": float(np.mean(euclidean_dist[test_labels == 1])) if np.sum(test_labels == 1) > 0 else 0.0,
         },
+        "num_clusters": num_clusters if num_clusters > 1 else 1,
         "emergent_detection_viable": bool(cos_auroc >= 0.75),
     }
 
@@ -105,12 +195,25 @@ def evaluate_operational_zero_day_detection(
     test_labels: np.ndarray,
     test_host_comp: np.ndarray | None = None,
     quantiles: list[float] | None = None,
+    trajectory_ids: list[str] | np.ndarray | None = None,
+    t_contexts: np.ndarray | None = None,
+    clean_trajectory_ids: list[str] | np.ndarray | None = None,
+    clean_t_contexts: np.ndarray | None = None,
+    num_clusters: int = 1,
+    velocity_weight: float = 0.0,
+    velocity_mode: str = "deceleration",
+    random_state: int = 1001,
 ) -> dict[str, Any]:
     """
     Evaluate real-world operational zero-day detection metrics without labeled attack training.
     
     Thresholds are calibrated strictly on clean reference baseline telemetry at designated quantiles
     (e.g., 90th, 95th, 98th percentile of benign latent drift).
+
+    Supports:
+    - Multi-Centroid Clean Baseline (K-Means): models multi-modal benign operating regimes.
+    - Causal Latent Velocity (Dynamic Drift): measures within-trajectory transition rate.
+    - Strict Zero Data Leakage: K-Means and calibration strictly use clean reference data.
     
     Args:
         clean_reference_latents: [N_clean, D] Uncompromised baseline states (e.g. early steps in training)
@@ -118,6 +221,15 @@ def evaluate_operational_zero_day_detection(
         test_labels: [N_test] Ground truth binary attack labels (Op_Server0 compromise)
         test_host_comp: Optional [N_test, num_hosts] per-host compromise indicators
         quantiles: List of clean calibration percentiles (default: [0.80, 0.85, 0.90, 0.95, 0.98])
+        trajectory_ids: Optional [N_test] episode/trajectory identifiers for test samples
+        t_contexts: Optional [N_test] context timesteps for test samples
+        clean_trajectory_ids: Optional [N_clean] episode identifiers for clean baseline samples
+        clean_t_contexts: Optional [N_clean] context timesteps for clean baseline samples
+        num_clusters: Number of benign baseline centroids (K-Means; 1 = single mean centroid)
+        velocity_weight: Weight w_v in [0.0, 1.0] for temporal velocity drift vs cluster distance
+        velocity_mode: Dynamic drift direction: "deceleration" (freezing/scripted exploit),
+                       "acceleration" (rapid flooding/worm), or "auto"
+        random_state: Random seed for deterministic K-Means
         
     Returns:
         Structured dictionary containing raw counts (attacks caught/missed), detection rates,
@@ -129,20 +241,68 @@ def evaluate_operational_zero_day_detection(
     if quantiles is None:
         quantiles = [0.80, 0.85, 0.90, 0.95, 0.98]
 
-    # Compute reference centroid
-    centroid = np.mean(clean_reference_latents, axis=0)
+    w_v = float(np.clip(velocity_weight, 0.0, 1.0))
 
-    # Cosine distance from centroid
+    # Normalize latents for cosine calculations
     norm_test = test_latents / np.maximum(1e-12, np.linalg.norm(test_latents, axis=1, keepdims=True))
-    norm_c = centroid / max(1e-12, np.linalg.norm(centroid))
-    test_cos_dist = 1.0 - (norm_test @ norm_c)
-
     norm_clean = clean_reference_latents / np.maximum(1e-12, np.linalg.norm(clean_reference_latents, axis=1, keepdims=True))
-    clean_cos_dist = 1.0 - (norm_clean @ norm_c)
+
+    # 1. Multi-Centroid Clean Baseline Distance
+    if num_clusters > 1 and len(clean_reference_latents) >= num_clusters:
+        kmeans = KMeans(n_clusters=num_clusters, random_state=random_state, n_init=10)
+        kmeans.fit(norm_clean)
+        centers = kmeans.cluster_centers_
+        norm_centers = centers / np.maximum(1e-12, np.linalg.norm(centers, axis=1, keepdims=True))
+
+        test_sims = norm_test @ norm_centers.T
+        test_cluster_dist = np.clip(1.0 - np.max(test_sims, axis=1), 0.0, 2.0)
+
+        clean_sims = norm_clean @ norm_centers.T
+        clean_cluster_dist = np.clip(1.0 - np.max(clean_sims, axis=1), 0.0, 2.0)
+    else:
+        centroid = np.mean(clean_reference_latents, axis=0)
+        norm_c = centroid / max(1e-12, np.linalg.norm(centroid))
+        test_cluster_dist = np.clip(1.0 - (norm_test @ norm_c), 0.0, 2.0)
+        clean_cluster_dist = np.clip(1.0 - (norm_clean @ norm_c), 0.0, 2.0)
+
+    # 2. Causal Latent Velocity
+    if w_v > 0.0:
+        test_vel = compute_latent_trajectory_velocity(
+            latents=norm_test,
+            trajectory_ids=trajectory_ids,
+            t_contexts=t_contexts,
+            metric="cosine",
+        )
+        clean_vel = compute_latent_trajectory_velocity(
+            latents=norm_clean,
+            trajectory_ids=clean_trajectory_ids,
+            t_contexts=clean_t_contexts,
+            metric="cosine",
+        )
+        v_clean_mean = max(1e-6, float(np.mean(clean_vel)))
+
+        effective_mode = velocity_mode
+        if effective_mode == "auto":
+            effective_mode = "deceleration" if np.mean(test_vel) < np.mean(clean_vel) else "acceleration"
+
+        if effective_mode == "deceleration":
+            clean_v_score = np.clip(1.0 - (clean_vel / v_clean_mean), 0.0, 1.0)
+            test_v_score = np.clip(1.0 - (test_vel / v_clean_mean), 0.0, 1.0)
+        else:
+            clean_v_score = clean_vel
+            test_v_score = test_vel
+
+        test_score = (1.0 - w_v) * test_cluster_dist + w_v * test_v_score
+        clean_score = (1.0 - w_v) * clean_cluster_dist + w_v * clean_v_score
+    else:
+        test_vel = np.zeros(len(test_latents), dtype=np.float32)
+        clean_vel = np.zeros(len(clean_reference_latents), dtype=np.float32)
+        test_score = test_cluster_dist
+        clean_score = clean_cluster_dist
 
     has_both = len(np.unique(test_labels)) > 1
-    cos_auroc = float(roc_auc_score(test_labels, test_cos_dist)) if has_both else 0.5
-    cos_prauc = float(average_precision_score(test_labels, test_cos_dist)) if has_both else 0.0
+    cos_auroc = float(roc_auc_score(test_labels, test_score)) if has_both else 0.5
+    cos_prauc = float(average_precision_score(test_labels, test_score)) if has_both else 0.0
 
     # Perimeter intrusion and true benign masks
     if test_host_comp is not None and len(test_host_comp) == len(test_labels):
@@ -154,8 +314,8 @@ def evaluate_operational_zero_day_detection(
 
     operating_points = {}
     for q in quantiles:
-        th = float(np.percentile(clean_cos_dist, q * 100.0))
-        preds = (test_cos_dist >= th).astype(int)
+        th = float(np.percentile(clean_score, q * 100.0))
+        preds = (test_score >= th).astype(int)
 
         cm = confusion_matrix(test_labels, preds, labels=[0, 1])
         tn, fp, fn, tp = int(cm[0, 0]), int(cm[0, 1]), int(cm[1, 0]), int(cm[1, 1])
@@ -207,9 +367,16 @@ def evaluate_operational_zero_day_detection(
     return {
         "auroc": cos_auroc,
         "pr_auc": cos_prauc,
-        "clean_mean_distance": float(np.mean(clean_cos_dist)),
-        "test_clean_mean_distance": float(np.mean(test_cos_dist[test_labels == 0])) if np.sum(test_labels == 0) > 0 else 0.0,
-        "test_attack_mean_distance": float(np.mean(test_cos_dist[test_labels == 1])) if np.sum(test_labels == 1) > 0 else 0.0,
+        "clean_mean_distance": float(np.mean(clean_score)),
+        "test_clean_mean_distance": float(np.mean(test_score[test_labels == 0])) if np.sum(test_labels == 0) > 0 else 0.0,
+        "test_attack_mean_distance": float(np.mean(test_score[test_labels == 1])) if np.sum(test_labels == 1) > 0 else 0.0,
+        "num_clusters": num_clusters if num_clusters > 1 else 1,
+        "velocity_weight": w_v,
+        "cluster_clean_mean_distance": float(np.mean(clean_cluster_dist)),
+        "cluster_test_clean_mean_distance": float(np.mean(test_cluster_dist[test_labels == 0])) if np.sum(test_labels == 0) > 0 else 0.0,
+        "cluster_test_attack_mean_distance": float(np.mean(test_cluster_dist[test_labels == 1])) if np.sum(test_labels == 1) > 0 else 0.0,
+        "velocity_test_clean_mean": float(np.mean(test_vel[test_labels == 0])) if np.sum(test_labels == 0) > 0 else 0.0,
+        "velocity_test_attack_mean": float(np.mean(test_vel[test_labels == 1])) if np.sum(test_labels == 1) > 0 else 0.0,
         "operating_points": operating_points,
     }
 

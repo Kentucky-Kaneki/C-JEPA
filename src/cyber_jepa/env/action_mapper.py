@@ -76,3 +76,16 @@ class ActionMapper:
         if not (0 <= action_idx < self.num_actions):
             raise ValueError(f"Action index {action_idx} out of bounds [0, {self.num_actions - 1}]")
         return self.possible_actions[action_idx]
+
+    def find_action_index(self, action_type: str, hostname: str | None = None) -> int:
+        """Find discrete action index matching action_type and optional hostname."""
+        for idx, act in enumerate(self.possible_actions):
+            if type(act).__name__ == action_type or getattr(act, "name", "") == action_type:
+                if hostname is None:
+                    return idx
+                act_host = getattr(act, "hostname", None)
+                if act_host == hostname:
+                    return idx
+        # Fallback to Sleep if requested action not found
+        return self.sleep_index
+

@@ -13,6 +13,7 @@ from cyber_jepa.evaluation.detection_optimization import (
     evaluate_optimized_detection,
 )
 from cyber_jepa.evaluation.emergent_ood import (
+    compute_latent_trajectory_velocity,
     evaluate_cross_policy_transfer,
     evaluate_jepa_energy_anomaly,
     evaluate_mitre_tier_summary,
@@ -394,4 +395,106 @@ def test_evaluate_jepa_energy_anomaly():
     assert res_inv["inverted_auroc"] > res_inv["raw_auroc"]
     assert "q_90" in res_inv["operating_points"]
     assert res_inv["operating_points"]["q_90"]["detection_rate_pct"] > 90.0
+
+
+def test_compute_latent_trajectory_velocity():
+    """Verify within-trajectory causal velocity computation and zero cross-episode leakage."""
+    # Test empty or None metadata
+    empty = np.zeros((0, 8), dtype=np.float32)
+    assert len(compute_latent_trajectory_velocity(empty)) == 0
+
+    z = np.ones((6, 4), dtype=np.float32)
+    assert np.all(compute_latent_trajectory_velocity(z) == 0.0)
+
+    # 2 trajectories:
+    # traj_1: 3 timesteps with zero change (latents identical)
+    # traj_2: 3 timesteps with a huge jump at t=2
+    # Latents:
+    latents = np.zeros((6, 4), dtype=np.float32)
+    # traj_1: indices [0, 1, 2], t=[0, 1, 2], unit vector [1, 0, 0, 0]
+    latents[0:3, 0] = 1.0
+    # traj_2: indices [3, 4, 5], t=[0, 1, 2]
+    latents[3, 0] = 1.0   # t=0: [1, 0, 0, 0]
+    latents[4, 0] = 1.0   # t=1: [1, 0, 0, 0] (no movement)
+    latents[5, 1] = 1.0   # t=2: [0, 1, 0, 0] (orthogonal jump: cos_dist = 1.0)
+
+    traj_ids = ["traj_1", "traj_1", "traj_1", "traj_2", "traj_2", "traj_2"]
+    t_contexts = [0, 1, 2, 0, 1, 2]
+
+    vel = compute_latent_trajectory_velocity(
+        latents=latents,
+        trajectory_ids=traj_ids,
+        t_contexts=t_contexts,
+        metric="cosine",
+    )
+
+    assert len(vel) == 6
+    # Traj 1 has no movement
+    assert vel[0] == pytest.approx(0.0)
+    assert vel[1] == pytest.approx(0.0)
+    assert vel[2] == pytest.approx(0.0)
+
+    # Traj 2 has step 0 = 0.0 (no cross-episode jump from traj 1 index 2 to traj 2 index 3!)
+    assert vel[3] == pytest.approx(0.0)
+    assert vel[4] == pytest.approx(0.0)  # t=1 identical to t=0
+    assert vel[5] == pytest.approx(1.0, abs=1e-5)  # orthogonal shift: 1.0 - 0.0 = 1.0
+
+
+def test_evaluate_operational_zero_day_detection_multicentroid_and_velocity():
+    """Verify multi-centroid clustering and dynamic velocity scoring."""
+    np.random.seed(1001)
+    N_clean = 150
+    D = 32
+
+    # Synthesize multi-modal clean baseline: 3 distinct benign operational clusters
+    c1 = np.zeros(D)
+    c1[:8] = 2.0
+    c2 = np.zeros(D)
+    c2[8:16] = 2.0
+    c3 = np.zeros(D)
+    c3[16:24] = 2.0
+
+    clean_cluster1 = c1 + np.random.normal(0, 0.1, (50, D))
+    clean_cluster2 = c2 + np.random.normal(0, 0.1, (50, D))
+    clean_cluster3 = c3 + np.random.normal(0, 0.1, (50, D))
+    clean_ref = np.vstack([clean_cluster1, clean_cluster2, clean_cluster3])
+
+    # Clean test samples drawn from the same 3 clusters
+    test_clean1 = c1 + np.random.normal(0, 0.1, (25, D))
+    test_clean2 = c2 + np.random.normal(0, 0.1, (25, D))
+    test_clean = np.vstack([test_clean1, test_clean2])
+
+    # Attack test samples: orthogonal anomalous direction + trajectory velocity spike
+    test_attack = np.random.normal(0, 0.1, (50, D))
+    test_attack[:, 24:] += 3.0
+
+    test_z = np.vstack([test_clean, test_attack])
+    test_y = np.array([0] * 50 + [1] * 50)
+
+    # Episodes of length 5
+    clean_traj = [f"clean_traj_{i // 5}" for i in range(N_clean)]
+    clean_t = [i % 5 for i in range(N_clean)]
+    test_traj = [f"test_traj_{i // 5}" for i in range(100)]
+    test_t = [i % 5 for i in range(100)]
+
+    res_joint = evaluate_operational_zero_day_detection(
+        clean_reference_latents=clean_ref,
+        test_latents=test_z,
+        test_labels=test_y,
+        trajectory_ids=test_traj,
+        t_contexts=test_t,
+        clean_trajectory_ids=clean_traj,
+        clean_t_contexts=clean_t,
+        num_clusters=3,
+        velocity_weight=0.3,
+        random_state=1001,
+    )
+
+    assert "auroc" in res_joint
+    assert res_joint["auroc"] > 0.90
+    assert res_joint["num_clusters"] == 3
+    assert res_joint["velocity_weight"] == pytest.approx(0.3)
+    assert "operating_points" in res_joint
+    assert "q_90" in res_joint["operating_points"]
+
 
