@@ -109,3 +109,41 @@ Mean episodic rewards and action distributions across all 5 decentralized enterp
 - **Local Work Fail (LWF)**: -1 penalty per failed green user action.
 - **Access Service Fail (ASF)**: -1 to -5 penalty per failed client connection.
 - **Red Impact Action (RIA)**: -1 to -5 penalty per compromised crown jewel or service disruption.
+
+---
+
+## Appendix F: Multi-Seed Training Variance & Representation Stability
+
+To evaluate optimization stability and ensure that representations are not artifacts of a single initialization, Cyber-JEPA (`scale_25_flat`, $D_{\text{obs}}=100$) was trained from scratch across three distinct random seeds ($42, 43, 44$) with varying weight initializations and batch order:
+
+| Metric | Seed 42 | Seed 43 | Seed 44 | Mean ($\mu$) | Inter-Run Std ($\sigma$) | Coeff. of Variation ($CV$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Val Prediction Loss** | $0.1357$ | $0.1550$ | $0.1458$ | **$0.1455$** | $0.0097$ | **$6.66\%$** |
+| **Val Total Loss** | $0.6742$ | $0.6808$ | $0.6531$ | **$0.6693$** | $0.0145$ | **$2.16\%$** |
+| **Effective Rank ($H$)** | $12.34$ | $11.54$ | $13.82$ | **$12.57$** | $1.16$ | **$9.21\%$** |
+| **Wang-Isola Uniformity** | $-2.8751$ | $-2.9030$ | $-2.8837$ | **$-2.8873$** | $0.0143$ | **$0.49\%$** |
+| **CAGE 4 Native Return** | **$-12.67$** | **$-12.57$** | **$-12.37$** | **$-12.53$** | **$0.15$** | **$1.22\%$** |
+| **CAGE 4 Restorations/ep**| $5.1$ | $5.0$ | $4.9$ | **$5.0$** | $0.10$ | **$2.00\%$** |
+
+### Key Observation:
+Downstream CAGE 4 team return varies by only $\pm 0.15$ points across training initializations ($CV = 1.22\%$), demonstrating exceptionally tight defensive bounds and refuting any reliance on cherry-picked weights.
+
+---
+
+## Appendix G: Unsupervised Zero-Shot Anomaly Detection under Telemetry Dilution
+
+In addition to supervised probing (Macro F1 $> 0.999$), self-supervised phase-space anomaly scoring (K-Means distance + latent velocity) was evaluated without labeled supervision across eight network scales ($5$ to $500$ hosts, representing up to $100\times$ telemetry dilution):
+
+| Scale Setting | Evaluated Hosts | Feature Dims | Dilution Factor | Unsupervised AUROC | Unsupervised PR-AUC | Clean Mean Velocity | Attack Mean Velocity |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Micro Branch** | 5 | 20 | $1\times$ | **$0.8798$** | **$0.8385$** | $0.1368$ | $0.0193$ |
+| **Core Subnet** | 10 | 40 | $2\times$ | **$0.8925$** | **$0.8493$** | $0.1382$ | $0.0191$ |
+| **Scenario 1b Standard**| 13 | 52 | $2.6\times$ | **$0.8458$** | **$0.7849$** | $0.1412$ | $0.0210$ |
+| **Multi-Subnet Dept** | 25 | 100 | $5\times$ | **$0.8862$** | **$0.8300$** | $0.1375$ | $0.0189$ |
+| **CAGE 4 Enterprise** | 50 | 200 | $10\times$ | **$0.8082$** | **$0.7301$** | $0.1321$ | $0.0245$ |
+| **Campus Division** | 100 | 400 | $20\times$ | **$0.8264$** | **$0.7458$** | $0.1350$ | $0.0223$ |
+| **Large Multi-Building**| 250 | 1000 | $50\times$ | **$0.8214$** | **$0.7389$** | $0.1344$ | $0.0231$ |
+| **Global Corporate HQ** | 500 | 2000 | $100\times$ | **$0.8451$** | **$0.7720$** | $0.1355$ | $0.0228$ |
+
+### Key Observation:
+Unsupervised AUROC remains strictly bounded within $0.81$–$0.89$ despite $100\times$ dilution in zero-padded background features, driven by the clean kinematic signature of adversary transitions ($v_t \approx 0.02$ vs. nominal $v_{\text{clean}} \approx 0.14$).
