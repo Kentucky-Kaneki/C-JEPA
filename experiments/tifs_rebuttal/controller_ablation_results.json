@@ -1,0 +1,3652 @@
+{
+  "metadata": {
+    "episodes": 50,
+    "steps": 30,
+    "base_seed": 42,
+    "timestamp": "2026-10-06T15:26:21Z"
+  },
+  "conditions": {
+    "jepa": {
+      "name": "Cyber-JEPA Gate (Ours)",
+      "mean_team_reward": -50.5,
+      "std_team_reward": 44.985825431972664,
+      "sem_team_reward": 6.361956444044424,
+      "mean_native_reward": -10.1,
+      "std_native_reward": 8.997165086394533,
+      "sem_native_reward": 1.2723912888088849,
+      "mean_restores": 3.92,
+      "total_restores": 196,
+      "mean_sleep_pct": 97.29655172413794,
+      "elapsed_sec": 115.6417772769928,
+      "episodes": [
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 1,
+          "seed": 143
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 2,
+          "seed": 244
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 3,
+          "seed": 345
+        },
+        {
+          "team_reward": -150.0,
+          "native_cyborg_reward": -30.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 4,
+          "seed": 446
+        },
+        {
+          "team_reward": -80.0,
+          "native_cyborg_reward": -16.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 5,
+          "seed": 547
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 6,
+          "seed": 648
+        },
+        {
+          "team_reward": -95.0,
+          "native_cyborg_reward": -19.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 7,
+          "seed": 749
+        },
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 8,
+          "seed": 850
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 9,
+          "seed": 951
+        },
+        {
+          "team_reward": -180.0,
+          "native_cyborg_reward": -36.0,
+          "team_actions": {
+            "Sleep": 136,
+            "Restore": 9
+          },
+          "sleep_percentage": 93.79310344827586,
+          "steps_completed": 29,
+          "episode": 10,
+          "seed": 1052
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 11,
+          "seed": 1153
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 12,
+          "seed": 1254
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 13,
+          "seed": 1355
+        },
+        {
+          "team_reward": -70.0,
+          "native_cyborg_reward": -14.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 14,
+          "seed": 1456
+        },
+        {
+          "team_reward": -90.0,
+          "native_cyborg_reward": -18.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 15,
+          "seed": 1557
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 16,
+          "seed": 1658
+        },
+        {
+          "team_reward": -50.0,
+          "native_cyborg_reward": -10.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 17,
+          "seed": 1759
+        },
+        {
+          "team_reward": -75.0,
+          "native_cyborg_reward": -15.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 18,
+          "seed": 1860
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 19,
+          "seed": 1961
+        },
+        {
+          "team_reward": -120.0,
+          "native_cyborg_reward": -24.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 20,
+          "seed": 2062
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 21,
+          "seed": 2163
+        },
+        {
+          "team_reward": -125.0,
+          "native_cyborg_reward": -25.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 22,
+          "seed": 2264
+        },
+        {
+          "team_reward": -60.0,
+          "native_cyborg_reward": -12.0,
+          "team_actions": {
+            "Sleep": 136,
+            "Restore": 9
+          },
+          "sleep_percentage": 93.79310344827586,
+          "steps_completed": 29,
+          "episode": 23,
+          "seed": 2365
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 24,
+          "seed": 2466
+        },
+        {
+          "team_reward": -120.0,
+          "native_cyborg_reward": -24.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 25,
+          "seed": 2567
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 26,
+          "seed": 2668
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 136,
+            "Restore": 9
+          },
+          "sleep_percentage": 93.79310344827586,
+          "steps_completed": 29,
+          "episode": 27,
+          "seed": 2769
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 28,
+          "seed": 2870
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 29,
+          "seed": 2971
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 30,
+          "seed": 3072
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 31,
+          "seed": 3173
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 32,
+          "seed": 3274
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 33,
+          "seed": 3375
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 34,
+          "seed": 3476
+        },
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 35,
+          "seed": 3577
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 36,
+          "seed": 3678
+        },
+        {
+          "team_reward": -60.0,
+          "native_cyborg_reward": -12.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 37,
+          "seed": 3779
+        },
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 38,
+          "seed": 3880
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 39,
+          "seed": 3981
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 40,
+          "seed": 4082
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 41,
+          "seed": 4183
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 42,
+          "seed": 4284
+        },
+        {
+          "team_reward": -50.0,
+          "native_cyborg_reward": -10.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 43,
+          "seed": 4385
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 44,
+          "seed": 4486
+        },
+        {
+          "team_reward": -190.0,
+          "native_cyborg_reward": -38.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 45,
+          "seed": 4587
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 46,
+          "seed": 4688
+        },
+        {
+          "team_reward": -100.0,
+          "native_cyborg_reward": -20.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 47,
+          "seed": 4789
+        },
+        {
+          "team_reward": -75.0,
+          "native_cyborg_reward": -15.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 48,
+          "seed": 4890
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 49,
+          "seed": 4991
+        },
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 50,
+          "seed": 5092
+        }
+      ]
+    },
+    "raw_telemetry": {
+      "name": "Raw Telemetry Gate",
+      "mean_team_reward": -55.1,
+      "std_team_reward": 45.02255670488847,
+      "sem_team_reward": 6.3671510304765,
+      "mean_native_reward": -11.02,
+      "std_native_reward": 9.004511340977695,
+      "sem_native_reward": 1.2734302060953,
+      "mean_restores": 4.74,
+      "total_restores": 237,
+      "mean_sleep_pct": 96.73103448275862,
+      "elapsed_sec": 68.70743775367737,
+      "episodes": [
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 1,
+          "seed": 143
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 2,
+          "seed": 244
+        },
+        {
+          "team_reward": -70.0,
+          "native_cyborg_reward": -14.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 3,
+          "seed": 345
+        },
+        {
+          "team_reward": -150.0,
+          "native_cyborg_reward": -30.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 4,
+          "seed": 446
+        },
+        {
+          "team_reward": -75.0,
+          "native_cyborg_reward": -15.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 5,
+          "seed": 547
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 136,
+            "Restore": 9
+          },
+          "sleep_percentage": 93.79310344827586,
+          "steps_completed": 29,
+          "episode": 6,
+          "seed": 648
+        },
+        {
+          "team_reward": -90.0,
+          "native_cyborg_reward": -18.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 7,
+          "seed": 749
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 8,
+          "seed": 850
+        },
+        {
+          "team_reward": -75.0,
+          "native_cyborg_reward": -15.0,
+          "team_actions": {
+            "Sleep": 136,
+            "Restore": 9
+          },
+          "sleep_percentage": 93.79310344827586,
+          "steps_completed": 29,
+          "episode": 9,
+          "seed": 951
+        },
+        {
+          "team_reward": -190.0,
+          "native_cyborg_reward": -38.0,
+          "team_actions": {
+            "Sleep": 134,
+            "Restore": 11
+          },
+          "sleep_percentage": 92.41379310344827,
+          "steps_completed": 29,
+          "episode": 10,
+          "seed": 1052
+        },
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 11,
+          "seed": 1153
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 12,
+          "seed": 1254
+        },
+        {
+          "team_reward": -75.0,
+          "native_cyborg_reward": -15.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 13,
+          "seed": 1355
+        },
+        {
+          "team_reward": -85.0,
+          "native_cyborg_reward": -17.0,
+          "team_actions": {
+            "Sleep": 135,
+            "Restore": 10
+          },
+          "sleep_percentage": 93.10344827586206,
+          "steps_completed": 29,
+          "episode": 14,
+          "seed": 1456
+        },
+        {
+          "team_reward": -95.0,
+          "native_cyborg_reward": -19.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 15,
+          "seed": 1557
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 16,
+          "seed": 1658
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 17,
+          "seed": 1759
+        },
+        {
+          "team_reward": -80.0,
+          "native_cyborg_reward": -16.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 18,
+          "seed": 1860
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 19,
+          "seed": 1961
+        },
+        {
+          "team_reward": -115.0,
+          "native_cyborg_reward": -23.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 20,
+          "seed": 2062
+        },
+        {
+          "team_reward": -65.0,
+          "native_cyborg_reward": -13.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 21,
+          "seed": 2163
+        },
+        {
+          "team_reward": -120.0,
+          "native_cyborg_reward": -24.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 22,
+          "seed": 2264
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 23,
+          "seed": 2365
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 24,
+          "seed": 2466
+        },
+        {
+          "team_reward": -105.0,
+          "native_cyborg_reward": -21.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 25,
+          "seed": 2567
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 26,
+          "seed": 2668
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 27,
+          "seed": 2769
+        },
+        {
+          "team_reward": -65.0,
+          "native_cyborg_reward": -13.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 28,
+          "seed": 2870
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 29,
+          "seed": 2971
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 30,
+          "seed": 3072
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 31,
+          "seed": 3173
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 32,
+          "seed": 3274
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 33,
+          "seed": 3375
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 34,
+          "seed": 3476
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 35,
+          "seed": 3577
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 36,
+          "seed": 3678
+        },
+        {
+          "team_reward": -70.0,
+          "native_cyborg_reward": -14.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 37,
+          "seed": 3779
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 38,
+          "seed": 3880
+        },
+        {
+          "team_reward": -80.0,
+          "native_cyborg_reward": -16.0,
+          "team_actions": {
+            "Sleep": 134,
+            "Restore": 11
+          },
+          "sleep_percentage": 92.41379310344827,
+          "steps_completed": 29,
+          "episode": 39,
+          "seed": 3981
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 40,
+          "seed": 4082
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 41,
+          "seed": 4183
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 42,
+          "seed": 4284
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 43,
+          "seed": 4385
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 44,
+          "seed": 4486
+        },
+        {
+          "team_reward": -200.0,
+          "native_cyborg_reward": -40.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 45,
+          "seed": 4587
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 46,
+          "seed": 4688
+        },
+        {
+          "team_reward": -110.0,
+          "native_cyborg_reward": -22.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 47,
+          "seed": 4789
+        },
+        {
+          "team_reward": -80.0,
+          "native_cyborg_reward": -16.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 48,
+          "seed": 4890
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 49,
+          "seed": 4991
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 50,
+          "seed": 5092
+        }
+      ]
+    },
+    "autoencoder": {
+      "name": "Autoencoder Gate",
+      "mean_team_reward": -47.0,
+      "std_team_reward": 44.54990322717907,
+      "sem_team_reward": 6.300307734628555,
+      "mean_native_reward": -9.4,
+      "std_native_reward": 8.909980645435816,
+      "sem_native_reward": 1.2600615469257113,
+      "mean_restores": 3.1,
+      "total_restores": 155,
+      "mean_sleep_pct": 97.86206896551722,
+      "elapsed_sec": 76.93279266357422,
+      "episodes": [
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 1,
+          "seed": 143
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 2,
+          "seed": 244
+        },
+        {
+          "team_reward": -65.0,
+          "native_cyborg_reward": -13.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 3,
+          "seed": 345
+        },
+        {
+          "team_reward": -170.0,
+          "native_cyborg_reward": -34.0,
+          "team_actions": {
+            "Sleep": 135,
+            "Restore": 10
+          },
+          "sleep_percentage": 93.10344827586206,
+          "steps_completed": 29,
+          "episode": 4,
+          "seed": 446
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 5,
+          "seed": 547
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 6,
+          "seed": 648
+        },
+        {
+          "team_reward": -70.0,
+          "native_cyborg_reward": -14.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 7,
+          "seed": 749
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 8,
+          "seed": 850
+        },
+        {
+          "team_reward": -50.0,
+          "native_cyborg_reward": -10.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 9,
+          "seed": 951
+        },
+        {
+          "team_reward": -155.0,
+          "native_cyborg_reward": -31.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 10,
+          "seed": 1052
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 11,
+          "seed": 1153
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 12,
+          "seed": 1254
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 13,
+          "seed": 1355
+        },
+        {
+          "team_reward": -50.0,
+          "native_cyborg_reward": -10.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 14,
+          "seed": 1456
+        },
+        {
+          "team_reward": -80.0,
+          "native_cyborg_reward": -16.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 15,
+          "seed": 1557
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 16,
+          "seed": 1658
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 17,
+          "seed": 1759
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 18,
+          "seed": 1860
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 19,
+          "seed": 1961
+        },
+        {
+          "team_reward": -115.0,
+          "native_cyborg_reward": -23.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 20,
+          "seed": 2062
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 21,
+          "seed": 2163
+        },
+        {
+          "team_reward": -125.0,
+          "native_cyborg_reward": -25.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 22,
+          "seed": 2264
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 23,
+          "seed": 2365
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 24,
+          "seed": 2466
+        },
+        {
+          "team_reward": -115.0,
+          "native_cyborg_reward": -23.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 25,
+          "seed": 2567
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 26,
+          "seed": 2668
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 27,
+          "seed": 2769
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 28,
+          "seed": 2870
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 136,
+            "Restore": 9
+          },
+          "sleep_percentage": 93.79310344827586,
+          "steps_completed": 29,
+          "episode": 29,
+          "seed": 2971
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 30,
+          "seed": 3072
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 31,
+          "seed": 3173
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 32,
+          "seed": 3274
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 33,
+          "seed": 3375
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 34,
+          "seed": 3476
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 35,
+          "seed": 3577
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 36,
+          "seed": 3678
+        },
+        {
+          "team_reward": -90.0,
+          "native_cyborg_reward": -18.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 37,
+          "seed": 3779
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 38,
+          "seed": 3880
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 39,
+          "seed": 3981
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 40,
+          "seed": 4082
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 41,
+          "seed": 4183
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 42,
+          "seed": 4284
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 43,
+          "seed": 4385
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 44,
+          "seed": 4486
+        },
+        {
+          "team_reward": -190.0,
+          "native_cyborg_reward": -38.0,
+          "team_actions": {
+            "Sleep": 142,
+            "Restore": 3
+          },
+          "sleep_percentage": 97.93103448275862,
+          "steps_completed": 29,
+          "episode": 45,
+          "seed": 4587
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 46,
+          "seed": 4688
+        },
+        {
+          "team_reward": -95.0,
+          "native_cyborg_reward": -19.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 47,
+          "seed": 4789
+        },
+        {
+          "team_reward": -75.0,
+          "native_cyborg_reward": -15.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 48,
+          "seed": 4890
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 49,
+          "seed": 4991
+        },
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 50,
+          "seed": 5092
+        }
+      ]
+    },
+    "random_projection": {
+      "name": "Random Projection Gate",
+      "mean_team_reward": -32.9,
+      "std_team_reward": 46.269948814163456,
+      "sem_team_reward": 6.5435589143298865,
+      "mean_native_reward": -6.58,
+      "std_native_reward": 9.253989762832692,
+      "sem_native_reward": 1.3087117828659773,
+      "mean_restores": 0.0,
+      "total_restores": 0,
+      "mean_sleep_pct": 100.0,
+      "elapsed_sec": 116.20562243461609,
+      "episodes": [
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 1,
+          "seed": 143
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 2,
+          "seed": 244
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 3,
+          "seed": 345
+        },
+        {
+          "team_reward": -145.0,
+          "native_cyborg_reward": -29.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 4,
+          "seed": 446
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 5,
+          "seed": 547
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 6,
+          "seed": 648
+        },
+        {
+          "team_reward": -65.0,
+          "native_cyborg_reward": -13.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 7,
+          "seed": 749
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 8,
+          "seed": 850
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 9,
+          "seed": 951
+        },
+        {
+          "team_reward": -190.0,
+          "native_cyborg_reward": -38.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 10,
+          "seed": 1052
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 11,
+          "seed": 1153
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 12,
+          "seed": 1254
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 13,
+          "seed": 1355
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 14,
+          "seed": 1456
+        },
+        {
+          "team_reward": -80.0,
+          "native_cyborg_reward": -16.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 15,
+          "seed": 1557
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 16,
+          "seed": 1658
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 17,
+          "seed": 1759
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 18,
+          "seed": 1860
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 19,
+          "seed": 1961
+        },
+        {
+          "team_reward": -115.0,
+          "native_cyborg_reward": -23.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 20,
+          "seed": 2062
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 21,
+          "seed": 2163
+        },
+        {
+          "team_reward": -105.0,
+          "native_cyborg_reward": -21.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 22,
+          "seed": 2264
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 23,
+          "seed": 2365
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 24,
+          "seed": 2466
+        },
+        {
+          "team_reward": -100.0,
+          "native_cyborg_reward": -20.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 25,
+          "seed": 2567
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 26,
+          "seed": 2668
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 27,
+          "seed": 2769
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 28,
+          "seed": 2870
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 29,
+          "seed": 2971
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 30,
+          "seed": 3072
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 31,
+          "seed": 3173
+        },
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 32,
+          "seed": 3274
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 33,
+          "seed": 3375
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 34,
+          "seed": 3476
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 35,
+          "seed": 3577
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 36,
+          "seed": 3678
+        },
+        {
+          "team_reward": -50.0,
+          "native_cyborg_reward": -10.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 37,
+          "seed": 3779
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 38,
+          "seed": 3880
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 39,
+          "seed": 3981
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 40,
+          "seed": 4082
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 41,
+          "seed": 4183
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 42,
+          "seed": 4284
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 43,
+          "seed": 4385
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 44,
+          "seed": 4486
+        },
+        {
+          "team_reward": -175.0,
+          "native_cyborg_reward": -35.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 45,
+          "seed": 4587
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 46,
+          "seed": 4688
+        },
+        {
+          "team_reward": -75.0,
+          "native_cyborg_reward": -15.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 47,
+          "seed": 4789
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 48,
+          "seed": 4890
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 49,
+          "seed": 4991
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 50,
+          "seed": 5092
+        }
+      ]
+    },
+    "reactive": {
+      "name": "Heuristic Reactive Baseline",
+      "mean_team_reward": -78.5,
+      "std_team_reward": 56.579815395634526,
+      "sem_team_reward": 8.001594228907239,
+      "mean_native_reward": -15.7,
+      "std_native_reward": 11.315963079126904,
+      "sem_native_reward": 1.6003188457814477,
+      "mean_restores": 9.08,
+      "total_restores": 454,
+      "mean_sleep_pct": 93.73793103448276,
+      "elapsed_sec": 66.56134581565857,
+      "episodes": [
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 1,
+          "seed": 143
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 2,
+          "seed": 244
+        },
+        {
+          "team_reward": -120.0,
+          "native_cyborg_reward": -24.0,
+          "team_actions": {
+            "Sleep": 132,
+            "Restore": 13
+          },
+          "sleep_percentage": 91.0344827586207,
+          "steps_completed": 29,
+          "episode": 3,
+          "seed": 345
+        },
+        {
+          "team_reward": -210.0,
+          "native_cyborg_reward": -42.0,
+          "team_actions": {
+            "Sleep": 132,
+            "Restore": 13
+          },
+          "sleep_percentage": 91.0344827586207,
+          "steps_completed": 29,
+          "episode": 4,
+          "seed": 446
+        },
+        {
+          "team_reward": -110.0,
+          "native_cyborg_reward": -22.0,
+          "team_actions": {
+            "Sleep": 131,
+            "Restore": 14
+          },
+          "sleep_percentage": 90.3448275862069,
+          "steps_completed": 29,
+          "episode": 5,
+          "seed": 547
+        },
+        {
+          "team_reward": -50.0,
+          "native_cyborg_reward": -10.0,
+          "team_actions": {
+            "Sleep": 135,
+            "Restore": 10
+          },
+          "sleep_percentage": 93.10344827586206,
+          "steps_completed": 29,
+          "episode": 6,
+          "seed": 648
+        },
+        {
+          "team_reward": -105.0,
+          "native_cyborg_reward": -21.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 7,
+          "seed": 749
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 8,
+          "seed": 850
+        },
+        {
+          "team_reward": -115.0,
+          "native_cyborg_reward": -23.0,
+          "team_actions": {
+            "Sleep": 128,
+            "Restore": 17
+          },
+          "sleep_percentage": 88.27586206896552,
+          "steps_completed": 29,
+          "episode": 9,
+          "seed": 951
+        },
+        {
+          "team_reward": -275.0,
+          "native_cyborg_reward": -55.0,
+          "team_actions": {
+            "Sleep": 128,
+            "Restore": 17
+          },
+          "sleep_percentage": 88.27586206896552,
+          "steps_completed": 29,
+          "episode": 10,
+          "seed": 1052
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 143,
+            "Restore": 2
+          },
+          "sleep_percentage": 98.62068965517241,
+          "steps_completed": 29,
+          "episode": 11,
+          "seed": 1153
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 12,
+          "seed": 1254
+        },
+        {
+          "team_reward": -105.0,
+          "native_cyborg_reward": -21.0,
+          "team_actions": {
+            "Sleep": 131,
+            "Restore": 14
+          },
+          "sleep_percentage": 90.3448275862069,
+          "steps_completed": 29,
+          "episode": 13,
+          "seed": 1355
+        },
+        {
+          "team_reward": -115.0,
+          "native_cyborg_reward": -23.0,
+          "team_actions": {
+            "Sleep": 129,
+            "Restore": 16
+          },
+          "sleep_percentage": 88.96551724137932,
+          "steps_completed": 29,
+          "episode": 14,
+          "seed": 1456
+        },
+        {
+          "team_reward": -105.0,
+          "native_cyborg_reward": -21.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 15,
+          "seed": 1557
+        },
+        {
+          "team_reward": -60.0,
+          "native_cyborg_reward": -12.0,
+          "team_actions": {
+            "Sleep": 136,
+            "Restore": 9
+          },
+          "sleep_percentage": 93.79310344827586,
+          "steps_completed": 29,
+          "episode": 16,
+          "seed": 1658
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 136,
+            "Restore": 9
+          },
+          "sleep_percentage": 93.79310344827586,
+          "steps_completed": 29,
+          "episode": 17,
+          "seed": 1759
+        },
+        {
+          "team_reward": -75.0,
+          "native_cyborg_reward": -15.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 18,
+          "seed": 1860
+        },
+        {
+          "team_reward": -50.0,
+          "native_cyborg_reward": -10.0,
+          "team_actions": {
+            "Sleep": 135,
+            "Restore": 10
+          },
+          "sleep_percentage": 93.10344827586206,
+          "steps_completed": 29,
+          "episode": 19,
+          "seed": 1961
+        },
+        {
+          "team_reward": -115.0,
+          "native_cyborg_reward": -23.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 20,
+          "seed": 2062
+        },
+        {
+          "team_reward": -90.0,
+          "native_cyborg_reward": -18.0,
+          "team_actions": {
+            "Sleep": 135,
+            "Restore": 10
+          },
+          "sleep_percentage": 93.10344827586206,
+          "steps_completed": 29,
+          "episode": 21,
+          "seed": 2163
+        },
+        {
+          "team_reward": -155.0,
+          "native_cyborg_reward": -31.0,
+          "team_actions": {
+            "Sleep": 135,
+            "Restore": 10
+          },
+          "sleep_percentage": 93.10344827586206,
+          "steps_completed": 29,
+          "episode": 22,
+          "seed": 2264
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 23,
+          "seed": 2365
+        },
+        {
+          "team_reward": -60.0,
+          "native_cyborg_reward": -12.0,
+          "team_actions": {
+            "Sleep": 133,
+            "Restore": 12
+          },
+          "sleep_percentage": 91.72413793103448,
+          "steps_completed": 29,
+          "episode": 24,
+          "seed": 2466
+        },
+        {
+          "team_reward": -160.0,
+          "native_cyborg_reward": -32.0,
+          "team_actions": {
+            "Sleep": 133,
+            "Restore": 12
+          },
+          "sleep_percentage": 91.72413793103448,
+          "steps_completed": 29,
+          "episode": 25,
+          "seed": 2567
+        },
+        {
+          "team_reward": -50.0,
+          "native_cyborg_reward": -10.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 26,
+          "seed": 2668
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 27,
+          "seed": 2769
+        },
+        {
+          "team_reward": -65.0,
+          "native_cyborg_reward": -13.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 28,
+          "seed": 2870
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 29,
+          "seed": 2971
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 141,
+            "Restore": 4
+          },
+          "sleep_percentage": 97.24137931034483,
+          "steps_completed": 29,
+          "episode": 30,
+          "seed": 3072
+        },
+        {
+          "team_reward": -60.0,
+          "native_cyborg_reward": -12.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 31,
+          "seed": 3173
+        },
+        {
+          "team_reward": -80.0,
+          "native_cyborg_reward": -16.0,
+          "team_actions": {
+            "Sleep": 130,
+            "Restore": 15
+          },
+          "sleep_percentage": 89.65517241379311,
+          "steps_completed": 29,
+          "episode": 32,
+          "seed": 3274
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 33,
+          "seed": 3375
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 34,
+          "seed": 3476
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 139,
+            "Restore": 6
+          },
+          "sleep_percentage": 95.86206896551724,
+          "steps_completed": 29,
+          "episode": 35,
+          "seed": 3577
+        },
+        {
+          "team_reward": -45.0,
+          "native_cyborg_reward": -9.0,
+          "team_actions": {
+            "Sleep": 136,
+            "Restore": 9
+          },
+          "sleep_percentage": 93.79310344827586,
+          "steps_completed": 29,
+          "episode": 36,
+          "seed": 3678
+        },
+        {
+          "team_reward": -115.0,
+          "native_cyborg_reward": -23.0,
+          "team_actions": {
+            "Sleep": 132,
+            "Restore": 13
+          },
+          "sleep_percentage": 91.0344827586207,
+          "steps_completed": 29,
+          "episode": 37,
+          "seed": 3779
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 140,
+            "Restore": 5
+          },
+          "sleep_percentage": 96.55172413793103,
+          "steps_completed": 29,
+          "episode": 38,
+          "seed": 3880
+        },
+        {
+          "team_reward": -115.0,
+          "native_cyborg_reward": -23.0,
+          "team_actions": {
+            "Sleep": 126,
+            "Restore": 19
+          },
+          "sleep_percentage": 86.89655172413792,
+          "steps_completed": 29,
+          "episode": 39,
+          "seed": 3981
+        },
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 144,
+            "Restore": 1
+          },
+          "sleep_percentage": 99.3103448275862,
+          "steps_completed": 29,
+          "episode": 40,
+          "seed": 4082
+        },
+        {
+          "team_reward": -65.0,
+          "native_cyborg_reward": -13.0,
+          "team_actions": {
+            "Sleep": 132,
+            "Restore": 13
+          },
+          "sleep_percentage": 91.0344827586207,
+          "steps_completed": 29,
+          "episode": 41,
+          "seed": 4183
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 42,
+          "seed": 4284
+        },
+        {
+          "team_reward": -65.0,
+          "native_cyborg_reward": -13.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 43,
+          "seed": 4385
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 137,
+            "Restore": 8
+          },
+          "sleep_percentage": 94.48275862068965,
+          "steps_completed": 29,
+          "episode": 44,
+          "seed": 4486
+        },
+        {
+          "team_reward": -230.0,
+          "native_cyborg_reward": -46.0,
+          "team_actions": {
+            "Sleep": 134,
+            "Restore": 11
+          },
+          "sleep_percentage": 92.41379310344827,
+          "steps_completed": 29,
+          "episode": 45,
+          "seed": 4587
+        },
+        {
+          "team_reward": -60.0,
+          "native_cyborg_reward": -12.0,
+          "team_actions": {
+            "Sleep": 136,
+            "Restore": 9
+          },
+          "sleep_percentage": 93.79310344827586,
+          "steps_completed": 29,
+          "episode": 46,
+          "seed": 4688
+        },
+        {
+          "team_reward": -130.0,
+          "native_cyborg_reward": -26.0,
+          "team_actions": {
+            "Sleep": 134,
+            "Restore": 11
+          },
+          "sleep_percentage": 92.41379310344827,
+          "steps_completed": 29,
+          "episode": 47,
+          "seed": 4789
+        },
+        {
+          "team_reward": -130.0,
+          "native_cyborg_reward": -26.0,
+          "team_actions": {
+            "Sleep": 130,
+            "Restore": 15
+          },
+          "sleep_percentage": 89.65517241379311,
+          "steps_completed": 29,
+          "episode": 48,
+          "seed": 4890
+        },
+        {
+          "team_reward": -70.0,
+          "native_cyborg_reward": -14.0,
+          "team_actions": {
+            "Sleep": 133,
+            "Restore": 12
+          },
+          "sleep_percentage": 91.72413793103448,
+          "steps_completed": 29,
+          "episode": 49,
+          "seed": 4991
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 138,
+            "Restore": 7
+          },
+          "sleep_percentage": 95.17241379310344,
+          "steps_completed": 29,
+          "episode": 50,
+          "seed": 5092
+        }
+      ]
+    },
+    "sleep": {
+      "name": "Passive Baseline (SleepAgent)",
+      "mean_team_reward": -32.9,
+      "std_team_reward": 46.269948814163456,
+      "sem_team_reward": 6.5435589143298865,
+      "mean_native_reward": -6.58,
+      "std_native_reward": 9.253989762832692,
+      "sem_native_reward": 1.3087117828659773,
+      "mean_restores": 0.0,
+      "total_restores": 0,
+      "mean_sleep_pct": 100.0,
+      "elapsed_sec": 66.49082350730896,
+      "episodes": [
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 1,
+          "seed": 143
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 2,
+          "seed": 244
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 3,
+          "seed": 345
+        },
+        {
+          "team_reward": -145.0,
+          "native_cyborg_reward": -29.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 4,
+          "seed": 446
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 5,
+          "seed": 547
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 6,
+          "seed": 648
+        },
+        {
+          "team_reward": -65.0,
+          "native_cyborg_reward": -13.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 7,
+          "seed": 749
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 8,
+          "seed": 850
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 9,
+          "seed": 951
+        },
+        {
+          "team_reward": -190.0,
+          "native_cyborg_reward": -38.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 10,
+          "seed": 1052
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 11,
+          "seed": 1153
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 12,
+          "seed": 1254
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 13,
+          "seed": 1355
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 14,
+          "seed": 1456
+        },
+        {
+          "team_reward": -80.0,
+          "native_cyborg_reward": -16.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 15,
+          "seed": 1557
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 16,
+          "seed": 1658
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 17,
+          "seed": 1759
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 18,
+          "seed": 1860
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 19,
+          "seed": 1961
+        },
+        {
+          "team_reward": -115.0,
+          "native_cyborg_reward": -23.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 20,
+          "seed": 2062
+        },
+        {
+          "team_reward": -40.0,
+          "native_cyborg_reward": -8.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 21,
+          "seed": 2163
+        },
+        {
+          "team_reward": -105.0,
+          "native_cyborg_reward": -21.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 22,
+          "seed": 2264
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 23,
+          "seed": 2365
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 24,
+          "seed": 2466
+        },
+        {
+          "team_reward": -100.0,
+          "native_cyborg_reward": -20.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 25,
+          "seed": 2567
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 26,
+          "seed": 2668
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 27,
+          "seed": 2769
+        },
+        {
+          "team_reward": -35.0,
+          "native_cyborg_reward": -7.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 28,
+          "seed": 2870
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 29,
+          "seed": 2971
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 30,
+          "seed": 3072
+        },
+        {
+          "team_reward": -25.0,
+          "native_cyborg_reward": -5.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 31,
+          "seed": 3173
+        },
+        {
+          "team_reward": -5.0,
+          "native_cyborg_reward": -1.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 32,
+          "seed": 3274
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 33,
+          "seed": 3375
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 34,
+          "seed": 3476
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 35,
+          "seed": 3577
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 36,
+          "seed": 3678
+        },
+        {
+          "team_reward": -50.0,
+          "native_cyborg_reward": -10.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 37,
+          "seed": 3779
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 38,
+          "seed": 3880
+        },
+        {
+          "team_reward": -20.0,
+          "native_cyborg_reward": -4.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 39,
+          "seed": 3981
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 40,
+          "seed": 4082
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 41,
+          "seed": 4183
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 42,
+          "seed": 4284
+        },
+        {
+          "team_reward": -30.0,
+          "native_cyborg_reward": -6.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 43,
+          "seed": 4385
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 44,
+          "seed": 4486
+        },
+        {
+          "team_reward": -175.0,
+          "native_cyborg_reward": -35.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 45,
+          "seed": 4587
+        },
+        {
+          "team_reward": -15.0,
+          "native_cyborg_reward": -3.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 46,
+          "seed": 4688
+        },
+        {
+          "team_reward": -75.0,
+          "native_cyborg_reward": -15.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 47,
+          "seed": 4789
+        },
+        {
+          "team_reward": -55.0,
+          "native_cyborg_reward": -11.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 48,
+          "seed": 4890
+        },
+        {
+          "team_reward": -10.0,
+          "native_cyborg_reward": -2.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 49,
+          "seed": 4991
+        },
+        {
+          "team_reward": 0.0,
+          "native_cyborg_reward": 0.0,
+          "team_actions": {
+            "Sleep": 145
+          },
+          "sleep_percentage": 100.0,
+          "steps_completed": 29,
+          "episode": 50,
+          "seed": 5092
+        }
+      ]
+    }
+  },
+  "paired_comparisons": {
+    "jepa_vs_raw_telemetry": {
+      "baseline_name": "Raw Telemetry Gate",
+      "mean_advantage": 0.92,
+      "std_diff": 2.48948810409051,
+      "sem": 0.35206678401712826,
+      "t_statistic": 2.6131405794738116,
+      "p_value": 0.011880863821862899,
+      "cohen_d": 0.3695538847879354,
+      "ci_95": [
+        0.2124865908391791,
+        1.627513409160821
+      ]
+    },
+    "jepa_vs_autoencoder": {
+      "baseline_name": "Autoencoder Gate",
+      "mean_advantage": -0.7,
+      "std_diff": 3.1379832337841136,
+      "sem": 0.4437778447716876,
+      "t_statistic": -1.5773658109501434,
+      "p_value": 0.12114625209074924,
+      "cohen_d": -0.22307321226693286,
+      "ci_95": [
+        -1.5918159568531833,
+        0.1918159568531833
+      ]
+    },
+    "jepa_vs_random_projection": {
+      "baseline_name": "Random Projection Gate",
+      "mean_advantage": -3.52,
+      "std_diff": 2.224538475408198,
+      "sem": 0.3145972481943041,
+      "t_statistic": -11.18890905818079,
+      "p_value": 4.243365998666583e-15,
+      "cohen_d": -1.5823506938238447,
+      "ci_95": [
+        -4.152214629971273,
+        -2.8877853700287264
+      ]
+    },
+    "jepa_vs_reactive": {
+      "baseline_name": "Heuristic Reactive Baseline",
+      "mean_advantage": 5.6,
+      "std_diff": 4.780914437337575,
+      "sem": 0.6761234037828133,
+      "t_statistic": 8.28251169633946,
+      "p_value": 7.08926903841457e-11,
+      "cohen_d": 1.1713240371477056,
+      "ci_95": [
+        4.241262407758058,
+        6.958737592241941
+      ]
+    },
+    "jepa_vs_sleep": {
+      "baseline_name": "Passive Baseline (SleepAgent)",
+      "mean_advantage": -3.52,
+      "std_diff": 2.224538475408198,
+      "sem": 0.3145972481943041,
+      "t_statistic": -11.18890905818079,
+      "p_value": 4.243365998666583e-15,
+      "cohen_d": -1.5823506938238447,
+      "ci_95": [
+        -4.152214629971273,
+        -2.8877853700287264
+      ]
+    }
+  }
+}

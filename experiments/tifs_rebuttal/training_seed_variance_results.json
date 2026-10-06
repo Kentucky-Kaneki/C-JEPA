@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "epochs": 5,
+    "evaluation_episodes": 30,
+    "device": "cuda",
+    "timestamp": "2026-10-06T16:18:38Z"
+  },
+  "individual_runs": [
+    {
+      "seed": 42,
+      "final_train_loss": 0.36251458671373316,
+      "final_val_loss": 0.6741514795127956,
+      "final_val_pred_loss": 0.13567444213783775,
+      "final_val_var_loss": 0.29363914270853175,
+      "final_val_cov_loss": 6.120947524262913,
+      "effective_rank": 12.344878627630555,
+      "wang_isola_uniformity": -2.875149965286255,
+      "cage4_mean_native_reward": -12.666666666666666,
+      "cage4_sem_native_reward": 1.7382335685106645,
+      "cage4_mean_restores": 5.1,
+      "cage4_mean_sleep_pct": 96.48275862068962
+    },
+    {
+      "seed": 43,
+      "final_train_loss": 0.3821317674949921,
+      "final_val_loss": 0.6808235672698624,
+      "final_val_pred_loss": 0.155041489364772,
+      "final_val_var_loss": 0.2926926691641753,
+      "final_val_cov_loss": 5.827235336897188,
+      "effective_rank": 11.536812973141982,
+      "wang_isola_uniformity": -2.9029786586761475,
+      "cage4_mean_native_reward": -12.566666666666666,
+      "cage4_sem_native_reward": 1.7305127360126293,
+      "cage4_mean_restores": 4.966666666666667,
+      "cage4_mean_sleep_pct": 96.57471264367814
+    },
+    {
+      "seed": 44,
+      "final_train_loss": 0.35806925024086994,
+      "final_val_loss": 0.6530725048191246,
+      "final_val_pred_loss": 0.1457958309804143,
+      "final_val_var_loss": 0.2829639726243485,
+      "final_val_cov_loss": 5.607817684353768,
+      "effective_rank": 13.820368130534964,
+      "wang_isola_uniformity": -2.883699655532837,
+      "cage4_mean_native_reward": -12.366666666666667,
+      "cage4_sem_native_reward": 1.6340369115636557,
+      "cage4_mean_restores": 4.9,
+      "cage4_mean_sleep_pct": 96.6206896551724
+    }
+  ],
+  "aggregate_statistics": {
+    "val_pred_loss": {
+      "mean": 0.1455039208276747,
+      "std": 0.009686822917011012,
+      "cv_percent": 6.6574308526596
+    },
+    "val_total_loss": {
+      "mean": 0.6693491838672608,
+      "std": 0.01448540297632512,
+      "cv_percent": 2.164102582845269
+    },
+    "effective_rank": {
+      "mean": 12.567353243769167,
+      "std": 1.1579193647804404,
+      "cv_percent": 9.213709062841305
+    },
+    "wang_isola_uniformity": {
+      "mean": -2.8872760931650796,
+      "std": 0.01425490173765343,
+      "cv_percent": 0.49371453500406237
+    },
+    "cage4_native_reward": {
+      "mean": -12.533333333333333,
+      "std": 0.15275252316519414,
+      "cv_percent": 1.2187701316371873
+    },
+    "cage4_restores": {
+      "mean": 4.988888888888889,
+      "std": 0.10183501544346275,
+      "cv_percent": 2.041236389735334
+    }
+  }
+}
