@@ -177,6 +177,7 @@ def run_benchmark(
         cum_actions: dict[str, int] = {}
         cum_per_agent_rew: dict[str, list[float]] = {f"blue_agent_{i}": [] for i in range(5)}
 
+        ep_details: list[dict[str, Any]] = []
         for ep in range(1, episodes + 1):
             ep_seed = seed + ep * 101
             res = run_single_episode(
@@ -194,6 +195,19 @@ def run_benchmark(
             for act, cnt in res["team_actions"].items():
                 cum_actions[act] = cum_actions.get(act, 0) + cnt
 
+            ep_record = {
+                "episode": ep,
+                "seed": ep_seed,
+                "steps_completed": res["steps_completed"],
+                "team_reward_sum": float(res["team_reward"]),
+                "native_cyborg_team_reward": float(res["team_reward"]) / 5.0,
+                "per_agent_rewards": res["per_agent_rewards"],
+                "team_actions": res["team_actions"],
+                "sleep_percentage": res["sleep_percentage"],
+                "mean_latency_ms": res["mean_latency_ms"],
+            }
+            ep_details.append(ep_record)
+
             print(
                 f"  Episode {ep:02d}/{episodes:02d}: Team Rew = {res['team_reward']:6.1f} | "
                 f"Sleep % = {res['sleep_percentage']:5.1f}% | Latency = {res['mean_latency_ms']:.2f}ms"
@@ -209,15 +223,53 @@ def run_benchmark(
             "std_team_reward": std_rew,
             "min_team_reward": float(np.min(ep_rewards)),
             "max_team_reward": float(np.max(ep_rewards)),
+            "mean_native_cyborg_team_reward": mean_rew / 5.0,
+            "std_native_cyborg_team_reward": std_rew / 5.0,
             "per_agent_mean_reward": {a: float(np.mean(cum_per_agent_rew[a])) for a in cum_per_agent_rew},
             "action_distribution": cum_actions,
             "mean_sleep_percentage": mean_sleep,
             "mean_latency_ms": mean_lat,
             "episodes": episodes,
             "steps_per_episode": steps,
+            "episodes_detail": ep_details,
         }
         all_results[agent_key] = agent_summary
         print(f"  Summary: Mean Reward = {mean_rew:.2f} +/- {std_rew:.2f} | Sleep % = {mean_sleep:.1f}%\n")
+
+    # Compute Paired Statistical Tests across seeds
+    from scipy import stats
+    paired_tests = {}
+    if "jepa" in all_results and "reactive" in all_results:
+        j_rews = np.array([r["team_reward_sum"] for r in all_results["jepa"]["episodes_detail"]])
+        r_rews = np.array([r["team_reward_sum"] for r in all_results["reactive"]["episodes_detail"]])
+        diff_jr = j_rews - r_rews
+        res_jr = stats.ttest_rel(j_rews, r_rews)
+        se_jr = float(np.std(diff_jr, ddof=1) / np.sqrt(len(diff_jr)))
+        paired_tests["jepa_vs_reactive"] = {
+            "mean_paired_difference": float(np.mean(diff_jr)),
+            "std_paired_difference": float(np.std(diff_jr, ddof=1)),
+            "standard_error": se_jr,
+            "t_statistic": float(res_jr.statistic),
+            "p_value_two_sided": float(res_jr.pvalue),
+            "df": len(diff_jr) - 1,
+            "ci_95": [float(np.mean(diff_jr) - 2.0096 * se_jr), float(np.mean(diff_jr) + 2.0096 * se_jr)],
+        }
+    if "jepa" in all_results and "sleep" in all_results:
+        j_rews = np.array([r["team_reward_sum"] for r in all_results["jepa"]["episodes_detail"]])
+        s_rews = np.array([r["team_reward_sum"] for r in all_results["sleep"]["episodes_detail"]])
+        diff_js = j_rews - s_rews
+        res_js = stats.ttest_rel(j_rews, s_rews)
+        se_js = float(np.std(diff_js, ddof=1) / np.sqrt(len(diff_js)))
+        paired_tests["jepa_vs_passive"] = {
+            "mean_paired_difference": float(np.mean(diff_js)),
+            "std_paired_difference": float(np.std(diff_js, ddof=1)),
+            "standard_error": se_js,
+            "t_statistic": float(res_js.statistic),
+            "p_value_two_sided": float(res_js.pvalue),
+            "df": len(diff_js) - 1,
+            "ci_95": [float(np.mean(diff_js) - 2.0096 * se_js), float(np.mean(diff_js) + 2.0096 * se_js)],
+        }
+    all_results["paired_statistical_tests"] = paired_tests
 
     # Generate Markdown Scorecard
     scorecard_md = generate_scorecard_md(all_results, episodes, steps)
@@ -251,7 +303,10 @@ def generate_scorecard_md(results: dict[str, Any], episodes: int, steps: int) ->
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
 
-    for k, data in results.items():
+    for k in ("jepa", "reactive", "sleep"):
+        if k not in results:
+            continue
+        data = results[k]
         name = "Cyber-JEPA (Ours)" if k == "jepa" else ("Reactive Baseline" if k == "reactive" else "Passive (SleepAgent)")
         m_rew = data["mean_team_reward"]
         s_rew = data["std_team_reward"]
@@ -300,7 +355,10 @@ def generate_scorecard_md(results: dict[str, Any], episodes: int, steps: int) ->
         "| :--- | :---: | :---: | :---: | :---: | :---: |",
     ])
 
-    for k, data in results.items():
+    for k in ("jepa", "reactive", "sleep"):
+        if k not in results:
+            continue
+        data = results[k]
         name = "Cyber-JEPA (Ours)" if k == "jepa" else ("Reactive Baseline" if k == "reactive" else "Passive (SleepAgent)")
         acts = data["action_distribution"]
         n_sleep = acts.get("Sleep", 0)
@@ -312,11 +370,29 @@ def generate_scorecard_md(results: dict[str, Any], episodes: int, steps: int) ->
             f"| **{name}** | {n_sleep} | {n_restore} | {n_remove} | {n_decoy} | **{n_interv}** |"
         )
 
+    # 4. Paired tests
+    if "paired_statistical_tests" in results:
+        lines.extend([
+            "",
+            "---",
+            "",
+            "## 4. Seed-Aligned Paired Statistical Significance",
+            "",
+            "| Comparison | Mean Difference | Std Dev (Paired) | Std Error | t-statistic | p-value (two-sided) | 95% Confidence Interval |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+        ])
+        for comp_name, ptest in results["paired_statistical_tests"].items():
+            lines.append(
+                f"| `{comp_name}` | {ptest['mean_paired_difference']:+.2f} | {ptest['std_paired_difference']:.2f} | "
+                f"{ptest['standard_error']:.2f} | {ptest['t_statistic']:.4f} | {ptest['p_value_two_sided']:.6f} | "
+                f"[{ptest['ci_95'][0]:.2f}, {ptest['ci_95'][1]:.2f}] |"
+            )
+
     lines.extend([
         "",
         "---",
         "",
-        "## 4. Architectural Analysis & Key Findings",
+        "## 5. Architectural Analysis & Key Findings",
         "",
         "1. **Decentralized Scalability**: Cyber-JEPA operates without inter-agent communication, running 5 independent world models concurrently.",
         "2. **Zero-Disruption Nominal Operations**: Cyber-JEPA preserves high sleep efficiency under benign background conditions, avoiding Local Work Fail (LWF) penalties.",

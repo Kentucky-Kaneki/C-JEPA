@@ -1,0 +1,35 @@
+--- Scenario1b.yaml
++++ Scenario2.yaml
+@@ -65,6 +65,14 @@
+       - Analyse
+       - Remove
+       - Misinform
++      - DecoyApache
++      - DecoyFemitter
++      - DecoyHarakaSMPT
++      - DecoySmss
++      - DecoySSHD
++      - DecoySvchost
++      - DecoyTomcat
++      - DecoyVsftpd
+       - Restore
+     agent_type: SleepAgent
+     reward_calculator_type: HybridAvailabilityConfidentiality
+@@ -258,8 +266,17 @@
+     - DiscoverRemoteSystems
+     - DiscoverNetworkServices
+     - ExploitRemoteService
++    - BlueKeep
++    - EternalBlue
++    - FTPDirectoryTraversal
++    - HarakaRCE
++    - HTTPRFI
++    - HTTPSRFI
++    - SQLInjection
++    - RemoteCodeExecutionOnSMTP
+     - PrivilegeEscalate
+     - Impact
++    - SSHBruteForce
+     agent_type: SleepAgent
+     reward_calculator_type: HybridImpactPwn
+     starting_sessions:

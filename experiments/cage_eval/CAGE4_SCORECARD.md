@@ -9,8 +9,8 @@
 
 | Blue Defender Team | Team Mean Reward | Std Dev | Min Rew | Max Rew | Operational Sleep % | Avg Decision Latency |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Cyber-JEPA (Ours)** | **-50.00** | 44.55 | -190.0 | -5.0 | 97.3% | 12.32 ms |
-| **Reactive Baseline** | **-78.50** | 56.01 | -275.0 | -5.0 | 93.7% | 0.11 ms |
+| **Cyber-JEPA (Ours)** | **-50.00** | 44.55 | -190.0 | -5.0 | 97.3% | 11.26 ms |
+| **Reactive Baseline** | **-78.50** | 56.01 | -275.0 | -5.0 | 93.7% | 0.10 ms |
 | **Passive (SleepAgent)** | **-32.90** | 45.80 | -190.0 | 0.0 | 100.0% | 0.01 ms |
 
 ---
@@ -37,7 +37,16 @@
 
 ---
 
-## 4. Architectural Analysis & Key Findings
+## 4. Seed-Aligned Paired Statistical Significance
+
+| Comparison | Mean Difference | Std Dev (Paired) | Std Error | t-statistic | p-value (two-sided) | 95% Confidence Interval |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `jepa_vs_reactive` | +28.50 | 23.67 | 3.35 | 8.5125 | 0.000000 | [21.77, 35.23] |
+| `jepa_vs_passive` | -17.10 | 10.84 | 1.53 | -11.1577 | 0.000000 | [-20.18, -14.02] |
+
+---
+
+## 5. Architectural Analysis & Key Findings
 
 1. **Decentralized Scalability**: Cyber-JEPA operates without inter-agent communication, running 5 independent world models concurrently.
 2. **Zero-Disruption Nominal Operations**: Cyber-JEPA preserves high sleep efficiency under benign background conditions, avoiding Local Work Fail (LWF) penalties.
