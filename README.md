@@ -119,35 +119,83 @@ Evaluated across $N=3$ random seeds (`1001`, `2003`, `3005`) on an NVIDIA GeForc
 
 ---
 
-## 5. Quick Start & Reproducibility
+## 5. Enterprise Multi-Agent Deployment & IEEE TIFS Decisive Benchmarks
 
-### Installation
-```bash
-git clone https://github.com/Kentucky-Kaneki/T-JEPA-test.git
-cd T-JEPA-test
-pip install -r requirements.txt
+On branch `feat/tifs-decisive-experiments`, Cyber-JEPA is evaluated on the full **TTCP CAGE Challenge 4 Enterprise** benchmark (`Scenario4` / `EnterpriseMAE`), deploying 5 decentralized defenders across 23 enterprise subnets against persistent finite-state adversary campaigns.
+
+### Decisive Empirical Rebuttal Scorecard:
+- **Disruptive Intervention Reduction**: Cyber-JEPA cuts disruptive host restorations by **57.3%** relative to standard reactive heuristics (194 vs. 454 restorations over 50 episodes), achieving a **+28.50 advantage in team return** ($p = 3.18 \times 10^{-11}$, Cohen's $d = 1.20$).
+- **Causal Representation Disentanglement**: Holding the controller invariant, replacing Cyber-JEPA with Raw Telemetry causes a statistically significant drop in return ($p = 0.0119$) and a 21% spike in false restorations.
+- **Resolution of the Horizon Dilemma**: As evaluation horizon extends from $T=10$ to $T=100$, passive defense collapses monotonically ($-94.70$), rendering its statistical advantage non-significant ($p = 0.4758$, N.S.), while Cyber-JEPA expands its lead over Reactive defense to **$+35.67$ points** ($p = 0.0032$).
+- **Ground-Truth Security Audit**: Simulator internal state interrogation reveals that Passive defense allows **maximum host dwell time (119.6 steps)** and **76.7% Crown Jewel penetration** unhindered. Cyber-JEPA achieves **$2.6\times$ higher precision than Reactive (6.0% vs. 2.3%)**, evicting intruders while halving operational work disruption.
+- **Action-Conditioning Ablation**: Conditioning the latent predictor on defender action tokens during pretraining cuts validation prediction error by **14.5%** ($0.1357$ vs. $0.1586$), directly translating into superior downstream defense (+0.73 return, 15% fewer restorations).
+- **Multi-Seed Optimization Stability**: 3 independent training runs with distinct seeds show tight invariance: downstream CAGE 4 return $-12.53 \pm 0.15$ (**$CV = 1.22\%$**).
+
+---
+
+## 6. Repository Architecture & Directory Map
+
 ```
-
-### Run Unit Test Suite
-```bash
-python -m pytest tests/test_phase5_core.py tests/test_detection_preflight.py -v
-```
-
-### Execute 3-Seed Pre-Flight Detection Benchmark (CUDA)
-```bash
-python -u scripts/run_detection_preflight.py --seeds 1001 2003 3005 --epochs 20 --device cuda
-```
-
-### Evaluate Checkpoints
-```bash
-python scripts/eval_checkpoint.py --checkpoint runs/preflight/seed_1001/best.pt --device cuda
+T-JEPA-test/
+├── experiments/
+│   ├── tifs_rebuttal/            # IEEE TIFS Decisive Rebuttal Suite (Pillars 1 to 6)
+│   │   ├── README.md             # Detailed guide, scorecards & CLI commands for TIFS rebuttal
+│   │   ├── MASTER_TIFS_REBUTTAL_SCORECARD.md  # Master compendium across all 6 experimental pillars
+│   │   ├── *.json & *.md         # Raw JSON results and dedicated scorecards for each pillar
+│   ├── phase5/                   # Geometric certification and pre-flight diagnostics
+│   ├── phase6/                   # SOC precursor alerting and false-alarm budgeting
+│   └── phase7/                   # Multi-scale pretraining & emergent OOD transfer
+├── paper_submission_pack/        # Complete Publication Pack for Q1 Journal Submissions
+│   ├── README.md                 # Publication pack guide and integration instructions
+│   ├── 00_RESEARCH_COMPENDIUM_ALL_IN_ONE.md
+│   ├── 04_MAIN_PAPER_BENCHMARK_RESULTS.md     # Primary paper tables (Tables 1, 2, 2b-e, 3, 4)
+│   ├── 05_SUPPLEMENTARY_EVIDENCE_AND_ABLATIONS.md # Technical appendices (A through I)
+│   └── 07_RELATED_WORK_AND_BIBTEX_LIBRARY.md  # Complete BibTeX citations
+├── scripts/                      # Deterministic benchmark & training runners
+│   ├── run_cage4_horizon_sweep.py             # Horizon sweep (T=10 to 100)
+│   ├── run_cage4_controller_ablation.py       # Controller-matched representation ablation
+│   ├── run_training_seed_variance.py          # Multi-seed training run variance
+│   ├── run_cage4_security_audit.py            # Simulator internal ground-truth audit
+│   └── run_action_conditioning_ablation.py    # Action-conditioning causal ablation
+├── src/cyber_jepa/               # Core Cyber-JEPA library
+│   ├── models/                   # Transformer encoders, predictors & EMA heads
+│   ├── losses/                   # Batch-centered VICReg & Smooth L1 regularizers
+│   ├── agents/                   # Decentralized CAGE-4 multi-agent defenders
+│   └── evaluation/               # Geometric diagnostics, rank, and metrics
+└── tests/                        # Comprehensive unit & regression test suite
 ```
 
 ---
 
-## 6. Next Phase: Anomaly Detection & SOC Precursor Alerting (Phase 6)
+## 7. Quick Start & Reproducibility
 
-Building upon the certified latent geometry and multi-host attribution verified in Phase 5:
-1. **Dynamic Prediction Error Scoring**: Combining latent Euclidean drift $\|\hat{z}_t - z_t^{\text{target}}\|_2$ with probe-derived compromise probability $\mathcal{P}(\text{compromise} \mid \hat{z}_{t+k})$.
-2. **SOC False-Alarm Budgeting**: Calibrating alert thresholds under strict false-alarm budgets ($\text{FPR} \le 5\%$) across natural class distributions.
-3. **Precursor Containment Engine**: Evaluating defensive action selection conditioned on JEPA future rollouts.
+### Installation
+```bash
+git clone https://github.com/Kentucky-Kaneki/C-JEPA-test.git
+cd C-JEPA-test
+pip install -r requirements.txt
+```
+
+### Reproduce TIFS Decisive Rebuttal Experiments
+```bash
+# 1. Horizon sweep (T=10 to 100)
+python scripts/run_cage4_horizon_sweep.py --episodes 30
+
+# 2. Controller-matched representation ablation
+python scripts/run_cage4_controller_ablation.py --episodes 50
+
+# 3. Multi-seed training variance (Seeds 42, 43, 44)
+python scripts/run_training_seed_variance.py --seeds 42 43 44 --epochs 5 --episodes 30 --device cuda
+
+# 4. Simulator ground-truth security audit
+python scripts/run_cage4_security_audit.py --episodes 30
+
+# 5. Action-conditioning causal ablation
+python scripts/run_action_conditioning_ablation.py --epochs 5 --episodes 30 --device cuda
+```
+
+### Run Unit Tests
+```bash
+python -m pytest tests/test_phase5_core.py tests/test_detection_preflight.py -v
+```
+
