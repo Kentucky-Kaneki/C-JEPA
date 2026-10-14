@@ -1,0 +1,5 @@
+Defender,Native_Return_Mean,Native_Return_SEM,Crown_Jewel_Compromise_Rate_Pct,Mean_Dwell_Steps,Mean_Compromised_Hosts,Total_Restores,True_Positive_Restores,False_Positive_Restores,Remediation_Precision_Pct
+JEPA,-11.73,1.64,76.7,117.1,4.04,133,8,125,6.02
+AUTOENCODER,-10.4,1.61,76.7,114.7,3.95,91,8,83,8.79
+REACTIVE,-16.67,2.2,80.0,115.3,3.97,263,6,257,2.28
+SLEEP,-7.83,1.78,76.7,119.6,4.13,0,0,0,0.0
