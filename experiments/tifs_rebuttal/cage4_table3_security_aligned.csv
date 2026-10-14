@@ -1,0 +1,7 @@
+Gate_or_Baseline,Native_Return_Mean,Native_Return_SEM,Crown_Jewel_Compromise_Rate_Pct,Mean_Host_Dwell_Steps,Mean_Compromised_Hosts,Total_Restores,Restores_Per_Episode,True_Positive_Restores,False_Positive_Restores,Remediation_Precision_Pct
+JEPA,-11.73,1.61,76.7,117.1,4.04,133,4.4,8,125,6.02
+RAW_TELEMETRY,-12.23,1.6,76.7,112.4,3.88,148,4.9,10,138,6.76
+AUTOENCODER,-10.4,1.58,76.7,114.7,3.95,91,3.0,8,83,8.79
+RANDOM_PROJECTION,-7.83,1.75,76.7,119.6,4.13,0,0.0,0,0,0.0
+REACTIVE,-16.67,2.16,80.0,115.3,3.97,263,8.8,6,257,2.28
+SLEEP,-7.83,1.75,76.7,119.6,4.13,0,0.0,0,0,0.0
