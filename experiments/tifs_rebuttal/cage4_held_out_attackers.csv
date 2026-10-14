@@ -1,0 +1,10 @@
+Attack_Family,Defender,Native_Return_Mean,Native_Return_SEM,Crown_Jewel_Compromise_Pct,Mean_Dwell_Steps,Mean_Compromised_Hosts,Total_Restores,Restores_Per_Ep,True_Positive_Restores,False_Positive_Restores,Remediation_Precision_Pct
+FiniteStateRed_Standard,Cyber-JEPA,-11.87,1.6,0.0,118.6,4.09,133,4.4,8,125,6.02
+FiniteStateRed_Standard,Reactive,-16.87,2.14,0.0,116.7,4.03,265,8.8,6,259,2.26
+FiniteStateRed_Standard,Passive,-7.97,1.74,0.0,121.1,4.18,0,0.0,0,0,0.0
+DiscoveryFSRed_HeldOut,Cyber-JEPA,-6.57,0.64,0.0,164.6,5.68,197,6.6,23,174,11.68
+DiscoveryFSRed_HeldOut,Reactive,-16.43,1.23,0.0,164.0,5.65,493,16.4,31,462,6.29
+DiscoveryFSRed_HeldOut,Passive,0.0,0.0,0.0,169.9,5.86,0,0.0,0,0,0.0
+RandomSelectRed_HeldOut,Cyber-JEPA,-10.63,1.31,0.0,69.0,2.38,110,3.7,1,109,0.91
+RandomSelectRed_HeldOut,Reactive,-13.83,1.49,0.0,69.4,2.39,185,6.2,1,184,0.54
+RandomSelectRed_HeldOut,Passive,-7.43,1.35,0.0,69.1,2.38,0,0.0,0,0,0.0

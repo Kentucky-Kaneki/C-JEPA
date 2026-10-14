@@ -397,7 +397,8 @@ class CAGE4ReactiveDefender:
         for agent_id in observations:
             obs = observations[agent_id]
             labels = action_labels_dict.get(agent_id, []) if action_labels_dict else []
-            mask = info.get(agent_id, {}).get("action_mask") if info else [True] * len(labels)
+            raw_mask = info.get(agent_id, {}).get("action_mask") if info else None
+            mask = raw_mask if raw_mask is not None else [True] * len(labels)
 
             sleep_idx = labels.index("Sleep") if "Sleep" in labels else 0
             restore_map: dict[str, int] = {}
