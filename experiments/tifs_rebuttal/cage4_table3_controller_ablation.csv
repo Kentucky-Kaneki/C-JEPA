@@ -1,0 +1,7 @@
+Gate_or_Baseline,Native_Return_Mean,Native_Return_SEM,Restores_Per_Episode,Total_Restores,Sleep_Pct,Delta_vs_JEPA,P_Value_Paired
+JEPA,-10.1,1.27,3.9,196,97.3,—,—
+RAW_TELEMETRY,-11.02,1.27,4.7,237,96.7,+0.92,0.0119
+AUTOENCODER,-9.4,1.26,3.1,155,97.9,-0.70,0.1211
+RANDOM_PROJECTION,-6.58,1.31,0.0,0,100.0,-3.52,4.24e-15
+REACTIVE,-15.7,1.6,9.1,454,93.7,+5.60,7.09e-11
+SLEEP,-6.58,1.31,0.0,0,100.0,-3.52,4.24e-15

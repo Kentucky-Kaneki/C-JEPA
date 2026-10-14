@@ -1,0 +1,3 @@
+Model_Architecture,Val_Prediction_Loss,Val_Total_Loss,Effective_Rank,Wang_Isola_Uniformity,Zero_Shot_AUROC,Zero_Shot_PRAUC,CAGE4_Native_Return,CAGE4_Return_SEM,Restores_Per_Episode,Sleep_Percentage
+Action-Conditioned Cyber-JEPA,0.1357,0.6742,12.34,-2.8751,0.8913,0.8803,-12.67,1.74,5.1,96.5
+Unconditioned JEPA (JEPA-No-Action),0.1586,0.7453,14.89,-2.9573,0.9189,0.8819,-13.4,1.8,6.0,95.9
