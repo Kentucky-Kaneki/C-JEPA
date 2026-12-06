@@ -1,0 +1,81 @@
+{
+  "fit_seeds": [
+    41001,
+    41002,
+    41003,
+    41004,
+    41005,
+    41006,
+    41007,
+    41008,
+    41009,
+    41010,
+    41011,
+    41012
+  ],
+  "calibration_seeds": [
+    41013,
+    41014,
+    41015,
+    41016,
+    41017,
+    41018,
+    41019,
+    41020,
+    41021,
+    41022,
+    41023,
+    41024
+  ],
+  "check_seeds": [
+    41025,
+    41026,
+    41027,
+    41028,
+    41029,
+    41030,
+    41031,
+    41032,
+    41033,
+    41034,
+    41035,
+    41036
+  ],
+  "agents": {
+    "blue_agent_0": {
+      "threshold": 0.26124806702137,
+      "calibration_alerts": 8,
+      "calibration_decisions": 300,
+      "check_alerts": 16,
+      "check_decisions": 300
+    },
+    "blue_agent_1": {
+      "threshold": 0.2623074054718018,
+      "calibration_alerts": 12,
+      "calibration_decisions": 300,
+      "check_alerts": 15,
+      "check_decisions": 300
+    },
+    "blue_agent_2": {
+      "threshold": 0.3335090577602387,
+      "calibration_alerts": 14,
+      "calibration_decisions": 300,
+      "check_alerts": 7,
+      "check_decisions": 300
+    },
+    "blue_agent_3": {
+      "threshold": 0.2588955461978913,
+      "calibration_alerts": 14,
+      "calibration_decisions": 300,
+      "check_alerts": 13,
+      "check_decisions": 300
+    },
+    "blue_agent_4": {
+      "threshold": 0.5403083562850953,
+      "calibration_alerts": 14,
+      "calibration_decisions": 300,
+      "check_alerts": 8,
+      "check_decisions": 300
+    }
+  }
+}

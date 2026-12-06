@@ -1,0 +1,1349 @@
+{
+  "train_seeds": [
+    51001,
+    51002,
+    51003,
+    51004,
+    51005,
+    51006,
+    51007,
+    51008,
+    51009,
+    51010,
+    51011,
+    51012,
+    51013,
+    51014,
+    51015,
+    51016,
+    51017,
+    51018,
+    51019,
+    51020,
+    51021,
+    51022,
+    51023,
+    51024,
+    51025,
+    51026,
+    51027,
+    51028,
+    51029,
+    51030,
+    51031,
+    51032,
+    51033,
+    51034,
+    51035,
+    51036
+  ],
+  "development_seeds": [
+    52001,
+    52002,
+    52003,
+    52004,
+    52005,
+    52006,
+    52007,
+    52008,
+    52009,
+    52010,
+    52011,
+    52012,
+    52013,
+    52014
+  ],
+  "training_candidate_rows": 62450,
+  "training_positive_rows": 2500,
+  "steps_configured": 30,
+  "thresholds_and_development_rates": {
+    "raw": [
+      0.1488260463699106,
+      3.0714285714285716
+    ],
+    "autoencoder": [
+      0.1728727369734427,
+      3.0
+    ],
+    "jepa": [
+      0.18235396591784778,
+      3.0714285714285716
+    ]
+  },
+  "per_zone_budget": 2,
+  "localization_on_sleep_traces": {
+    "finite_state": {
+      "raw": {
+        "windows_with_eligible_compromised_host": 1286,
+        "top_host_recall_on_those_windows": 0.22161741835147744,
+        "candidate_average_precision": 0.12515863416445971
+      },
+      "autoencoder": {
+        "windows_with_eligible_compromised_host": 1286,
+        "top_host_recall_on_those_windows": 0.22161741835147744,
+        "candidate_average_precision": 0.14675310621027288
+      },
+      "jepa": {
+        "windows_with_eligible_compromised_host": 1286,
+        "top_host_recall_on_those_windows": 0.2208398133748056,
+        "candidate_average_precision": 0.15209317634555167
+      }
+    },
+    "discovery": {
+      "raw": {
+        "windows_with_eligible_compromised_host": 1217,
+        "top_host_recall_on_those_windows": 0.33278553820870993,
+        "candidate_average_precision": 0.27028285300641064
+      },
+      "autoencoder": {
+        "windows_with_eligible_compromised_host": 1217,
+        "top_host_recall_on_those_windows": 0.3245686113393591,
+        "candidate_average_precision": 0.30803951766979576
+      },
+      "jepa": {
+        "windows_with_eligible_compromised_host": 1217,
+        "top_host_recall_on_those_windows": 0.3294987674609696,
+        "candidate_average_precision": 0.30569348039081057
+      }
+    },
+    "random_select": {
+      "raw": {
+        "windows_with_eligible_compromised_host": 899,
+        "top_host_recall_on_those_windows": 0.1668520578420467,
+        "candidate_average_precision": 0.0804095829028189
+      },
+      "autoencoder": {
+        "windows_with_eligible_compromised_host": 899,
+        "top_host_recall_on_those_windows": 0.1546162402669633,
+        "candidate_average_precision": 0.06708394255988966
+      },
+      "jepa": {
+        "windows_with_eligible_compromised_host": 899,
+        "top_host_recall_on_those_windows": 0.1568409343715239,
+        "candidate_average_precision": 0.06733980348166772
+      }
+    }
+  },
+  "closed_loop": {
+    "discovery": {
+      "episodes_per_policy": 30,
+      "means": {
+        "autoencoder": {
+          "native_return": -4.266666666666667,
+          "dwell": 136.5,
+          "operational_dwell": 1.9333333333333333,
+          "operational_server_compromised": 0.26666666666666666,
+          "requests": 4.266666666666667,
+          "accepted": 4.266666666666667,
+          "executions": 3.566666666666667,
+          "executed_targeting_compromise": 1.8333333333333333,
+          "observed_clearances": 1.8333333333333333
+        },
+        "busy_guard": {
+          "native_return": -4.533333333333333,
+          "dwell": 148.23333333333332,
+          "operational_dwell": 2.6666666666666665,
+          "operational_server_compromised": 0.26666666666666666,
+          "requests": 4.533333333333333,
+          "accepted": 4.533333333333333,
+          "executions": 3.8333333333333335,
+          "executed_targeting_compromise": 0.23333333333333334,
+          "observed_clearances": 0.23333333333333334
+        },
+        "jepa": {
+          "native_return": -4.5,
+          "dwell": 136.53333333333333,
+          "operational_dwell": 1.9666666666666666,
+          "operational_server_compromised": 0.26666666666666666,
+          "requests": 4.5,
+          "accepted": 4.5,
+          "executions": 3.533333333333333,
+          "executed_targeting_compromise": 1.6333333333333333,
+          "observed_clearances": 1.6333333333333333
+        },
+        "original": {
+          "native_return": -6.233333333333333,
+          "dwell": 148.23333333333332,
+          "operational_dwell": 2.6666666666666665,
+          "operational_server_compromised": 0.26666666666666666,
+          "requests": 6.233333333333333,
+          "accepted": 4.533333333333333,
+          "executions": 3.8333333333333335,
+          "executed_targeting_compromise": 0.23333333333333334,
+          "observed_clearances": 0.23333333333333334
+        },
+        "raw": {
+          "native_return": -4.566666666666666,
+          "dwell": 136.66666666666666,
+          "operational_dwell": 1.4666666666666666,
+          "operational_server_compromised": 0.23333333333333334,
+          "requests": 4.566666666666666,
+          "accepted": 4.566666666666666,
+          "executions": 3.8666666666666667,
+          "executed_targeting_compromise": 1.5,
+          "observed_clearances": 1.5
+        },
+        "reactive": {
+          "native_return": -8.1,
+          "dwell": 147.46666666666667,
+          "operational_dwell": 2.3,
+          "operational_server_compromised": 0.23333333333333334,
+          "requests": 8.1,
+          "accepted": 8.1,
+          "executions": 6.666666666666667,
+          "executed_targeting_compromise": 0.26666666666666666,
+          "observed_clearances": 0.26666666666666666
+        },
+        "recalibrated": {
+          "native_return": -5.8,
+          "dwell": 148.23333333333332,
+          "operational_dwell": 2.6666666666666665,
+          "operational_server_compromised": 0.26666666666666666,
+          "requests": 5.8,
+          "accepted": 5.8,
+          "executions": 4.766666666666667,
+          "executed_targeting_compromise": 0.23333333333333334,
+          "observed_clearances": 0.23333333333333334
+        },
+        "sleep": {
+          "native_return": 0.0,
+          "dwell": 150.56666666666666,
+          "operational_dwell": 2.933333333333333,
+          "operational_server_compromised": 0.3,
+          "requests": 0.0,
+          "accepted": 0.0,
+          "executions": 0.0,
+          "executed_targeting_compromise": 0.0,
+          "observed_clearances": 0.0
+        }
+      },
+      "paired": {
+        "busy_guard_vs_original": {
+          "native_return": {
+            "mean": 1.7,
+            "ci95": [
+              1.1,
+              2.3333333333333335
+            ]
+          },
+          "dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "executions": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "recalibrated_vs_sleep": {
+          "native_return": {
+            "mean": -5.8,
+            "ci95": [
+              -6.733333333333333,
+              -4.9
+            ]
+          },
+          "dwell": {
+            "mean": -2.3333333333333335,
+            "ci95": [
+              -4.066666666666666,
+              -0.8333333333333334
+            ]
+          },
+          "executions": {
+            "mean": 4.766666666666667,
+            "ci95": [
+              4.0,
+              5.566666666666666
+            ]
+          },
+          "operational_dwell": {
+            "mean": -0.26666666666666666,
+            "ci95": [
+              -0.8,
+              0.0
+            ]
+          }
+        },
+        "jepa_vs_sleep": {
+          "native_return": {
+            "mean": -4.5,
+            "ci95": [
+              -5.366666666666666,
+              -3.6
+            ]
+          },
+          "dwell": {
+            "mean": -14.033333333333333,
+            "ci95": [
+              -19.366666666666667,
+              -8.899166666666664
+            ]
+          },
+          "executions": {
+            "mean": 3.533333333333333,
+            "ci95": [
+              2.7333333333333334,
+              4.3
+            ]
+          },
+          "operational_dwell": {
+            "mean": -0.9666666666666667,
+            "ci95": [
+              -1.9,
+              -0.2
+            ]
+          }
+        },
+        "jepa_vs_raw": {
+          "native_return": {
+            "mean": 0.06666666666666667,
+            "ci95": [
+              -0.3,
+              0.43333333333333335
+            ]
+          },
+          "dwell": {
+            "mean": -0.13333333333333333,
+            "ci95": [
+              -1.7333333333333334,
+              1.8
+            ]
+          },
+          "executions": {
+            "mean": -0.3333333333333333,
+            "ci95": [
+              -0.6666666666666666,
+              0.0
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.5,
+            "ci95": [
+              0.0,
+              1.3
+            ]
+          }
+        },
+        "jepa_vs_autoencoder": {
+          "native_return": {
+            "mean": -0.23333333333333334,
+            "ci95": [
+              -0.6333333333333333,
+              0.2
+            ]
+          },
+          "dwell": {
+            "mean": 0.03333333333333333,
+            "ci95": [
+              -1.4666666666666666,
+              1.6666666666666667
+            ]
+          },
+          "executions": {
+            "mean": -0.03333333333333333,
+            "ci95": [
+              -0.5333333333333333,
+              0.43333333333333335
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.03333333333333333,
+            "ci95": [
+              0.0,
+              0.1
+            ]
+          }
+        },
+        "raw_vs_sleep": {
+          "native_return": {
+            "mean": -4.566666666666666,
+            "ci95": [
+              -5.333333333333333,
+              -3.7666666666666666
+            ]
+          },
+          "dwell": {
+            "mean": -13.9,
+            "ci95": [
+              -18.933333333333334,
+              -9.166666666666666
+            ]
+          },
+          "executions": {
+            "mean": 3.8666666666666667,
+            "ci95": [
+              3.1333333333333333,
+              4.566666666666666
+            ]
+          },
+          "operational_dwell": {
+            "mean": -1.4666666666666666,
+            "ci95": [
+              -2.5,
+              -0.5666666666666667
+            ]
+          }
+        },
+        "autoencoder_vs_sleep": {
+          "native_return": {
+            "mean": -4.266666666666667,
+            "ci95": [
+              -5.033333333333333,
+              -3.5
+            ]
+          },
+          "dwell": {
+            "mean": -14.066666666666666,
+            "ci95": [
+              -19.200833333333332,
+              -9.2
+            ]
+          },
+          "executions": {
+            "mean": 3.566666666666667,
+            "ci95": [
+              2.899166666666667,
+              4.266666666666667
+            ]
+          },
+          "operational_dwell": {
+            "mean": -1.0,
+            "ci95": [
+              -1.9333333333333333,
+              -0.23333333333333334
+            ]
+          }
+        }
+      }
+    },
+    "finite_state": {
+      "episodes_per_policy": 30,
+      "means": {
+        "autoencoder": {
+          "native_return": -9.066666666666666,
+          "dwell": 112.46666666666667,
+          "operational_dwell": 0.6,
+          "operational_server_compromised": 0.13333333333333333,
+          "requests": 3.433333333333333,
+          "accepted": 3.433333333333333,
+          "executions": 2.466666666666667,
+          "executed_targeting_compromise": 0.6333333333333333,
+          "observed_clearances": 0.6333333333333333
+        },
+        "busy_guard": {
+          "native_return": -9.233333333333333,
+          "dwell": 114.43333333333334,
+          "operational_dwell": 0.6666666666666666,
+          "operational_server_compromised": 0.06666666666666667,
+          "requests": 3.3666666666666667,
+          "accepted": 3.3666666666666667,
+          "executions": 2.6,
+          "executed_targeting_compromise": 0.1,
+          "observed_clearances": 0.1
+        },
+        "jepa": {
+          "native_return": -9.2,
+          "dwell": 111.4,
+          "operational_dwell": 0.9333333333333333,
+          "operational_server_compromised": 0.16666666666666666,
+          "requests": 3.7,
+          "accepted": 3.7,
+          "executions": 2.7333333333333334,
+          "executed_targeting_compromise": 0.7,
+          "observed_clearances": 0.7
+        },
+        "original": {
+          "native_return": -9.866666666666667,
+          "dwell": 114.43333333333334,
+          "operational_dwell": 0.6666666666666666,
+          "operational_server_compromised": 0.06666666666666667,
+          "requests": 4.0,
+          "accepted": 3.3666666666666667,
+          "executions": 2.6,
+          "executed_targeting_compromise": 0.1,
+          "observed_clearances": 0.1
+        },
+        "raw": {
+          "native_return": -9.2,
+          "dwell": 109.93333333333334,
+          "operational_dwell": 0.7666666666666667,
+          "operational_server_compromised": 0.2,
+          "requests": 3.7666666666666666,
+          "accepted": 3.7666666666666666,
+          "executions": 2.9,
+          "executed_targeting_compromise": 0.7333333333333333,
+          "observed_clearances": 0.7333333333333333
+        },
+        "reactive": {
+          "native_return": -13.066666666666666,
+          "dwell": 116.63333333333334,
+          "operational_dwell": 0.8333333333333334,
+          "operational_server_compromised": 0.1,
+          "requests": 7.066666666666666,
+          "accepted": 7.066666666666666,
+          "executions": 5.8,
+          "executed_targeting_compromise": 0.03333333333333333,
+          "observed_clearances": 0.03333333333333333
+        },
+        "recalibrated": {
+          "native_return": -10.033333333333333,
+          "dwell": 114.7,
+          "operational_dwell": 0.6666666666666666,
+          "operational_server_compromised": 0.06666666666666667,
+          "requests": 4.566666666666666,
+          "accepted": 4.566666666666666,
+          "executions": 3.566666666666667,
+          "executed_targeting_compromise": 0.13333333333333333,
+          "observed_clearances": 0.13333333333333333
+        },
+        "sleep": {
+          "native_return": -5.866666666666666,
+          "dwell": 116.33333333333333,
+          "operational_dwell": 0.8666666666666667,
+          "operational_server_compromised": 0.1,
+          "requests": 0.0,
+          "accepted": 0.0,
+          "executions": 0.0,
+          "executed_targeting_compromise": 0.0,
+          "observed_clearances": 0.0
+        }
+      },
+      "paired": {
+        "busy_guard_vs_original": {
+          "native_return": {
+            "mean": 0.6333333333333333,
+            "ci95": [
+              0.36666666666666664,
+              0.9666666666666667
+            ]
+          },
+          "dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "executions": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "recalibrated_vs_sleep": {
+          "native_return": {
+            "mean": -4.166666666666667,
+            "ci95": [
+              -4.766666666666667,
+              -3.5
+            ]
+          },
+          "dwell": {
+            "mean": -1.6333333333333333,
+            "ci95": [
+              -4.333333333333333,
+              0.23333333333333334
+            ]
+          },
+          "executions": {
+            "mean": 3.566666666666667,
+            "ci95": [
+              3.1,
+              4.033333333333333
+            ]
+          },
+          "operational_dwell": {
+            "mean": -0.2,
+            "ci95": [
+              -0.6,
+              0.0
+            ]
+          }
+        },
+        "jepa_vs_sleep": {
+          "native_return": {
+            "mean": -3.3333333333333335,
+            "ci95": [
+              -3.9,
+              -2.8
+            ]
+          },
+          "dwell": {
+            "mean": -4.933333333333334,
+            "ci95": [
+              -8.300833333333333,
+              -2.2666666666666666
+            ]
+          },
+          "executions": {
+            "mean": 2.7333333333333334,
+            "ci95": [
+              2.2,
+              3.2333333333333334
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.06666666666666667,
+            "ci95": [
+              -0.06666666666666667,
+              0.23333333333333334
+            ]
+          }
+        },
+        "jepa_vs_raw": {
+          "native_return": {
+            "mean": 0.0,
+            "ci95": [
+              -0.3333333333333333,
+              0.3333333333333333
+            ]
+          },
+          "dwell": {
+            "mean": 1.4666666666666666,
+            "ci95": [
+              0.13333333333333333,
+              3.03416666666667
+            ]
+          },
+          "executions": {
+            "mean": -0.16666666666666666,
+            "ci95": [
+              -0.5666666666666667,
+              0.23333333333333334
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.16666666666666666,
+            "ci95": [
+              -0.5,
+              1.0
+            ]
+          }
+        },
+        "jepa_vs_autoencoder": {
+          "native_return": {
+            "mean": -0.13333333333333333,
+            "ci95": [
+              -0.7333333333333333,
+              0.5
+            ]
+          },
+          "dwell": {
+            "mean": -1.0666666666666667,
+            "ci95": [
+              -3.1666666666666665,
+              0.6
+            ]
+          },
+          "executions": {
+            "mean": 0.26666666666666666,
+            "ci95": [
+              -0.13333333333333333,
+              0.6666666666666666
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.3333333333333333,
+            "ci95": [
+              -0.06666666666666667,
+              1.0333333333333334
+            ]
+          }
+        },
+        "raw_vs_sleep": {
+          "native_return": {
+            "mean": -3.3333333333333335,
+            "ci95": [
+              -3.933333333333333,
+              -2.7666666666666666
+            ]
+          },
+          "dwell": {
+            "mean": -6.4,
+            "ci95": [
+              -10.2,
+              -3.4
+            ]
+          },
+          "executions": {
+            "mean": 2.9,
+            "ci95": [
+              2.433333333333333,
+              3.4
+            ]
+          },
+          "operational_dwell": {
+            "mean": -0.1,
+            "ci95": [
+              -0.9333333333333333,
+              0.5333333333333333
+            ]
+          }
+        },
+        "autoencoder_vs_sleep": {
+          "native_return": {
+            "mean": -3.2,
+            "ci95": [
+              -3.7666666666666666,
+              -2.6333333333333333
+            ]
+          },
+          "dwell": {
+            "mean": -3.8666666666666667,
+            "ci95": [
+              -6.366666666666666,
+              -1.8
+            ]
+          },
+          "executions": {
+            "mean": 2.466666666666667,
+            "ci95": [
+              1.9333333333333333,
+              2.933333333333333
+            ]
+          },
+          "operational_dwell": {
+            "mean": -0.26666666666666666,
+            "ci95": [
+              -1.0,
+              0.2
+            ]
+          }
+        }
+      }
+    },
+    "random_select": {
+      "episodes_per_policy": 30,
+      "means": {
+        "autoencoder": {
+          "native_return": -9.666666666666666,
+          "dwell": 61.63333333333333,
+          "operational_dwell": 0.0,
+          "operational_server_compromised": 0.0,
+          "requests": 1.9,
+          "accepted": 1.9,
+          "executions": 1.3333333333333333,
+          "executed_targeting_compromise": 0.3333333333333333,
+          "observed_clearances": 0.3333333333333333
+        },
+        "busy_guard": {
+          "native_return": -10.2,
+          "dwell": 64.76666666666667,
+          "operational_dwell": 0.0,
+          "operational_server_compromised": 0.0,
+          "requests": 2.2333333333333334,
+          "accepted": 2.2333333333333334,
+          "executions": 1.8333333333333333,
+          "executed_targeting_compromise": 0.0,
+          "observed_clearances": 0.0
+        },
+        "jepa": {
+          "native_return": -9.766666666666667,
+          "dwell": 62.666666666666664,
+          "operational_dwell": 0.0,
+          "operational_server_compromised": 0.0,
+          "requests": 2.1333333333333333,
+          "accepted": 2.1333333333333333,
+          "executions": 1.3666666666666667,
+          "executed_targeting_compromise": 0.3,
+          "observed_clearances": 0.3
+        },
+        "original": {
+          "native_return": -10.766666666666667,
+          "dwell": 64.76666666666667,
+          "operational_dwell": 0.0,
+          "operational_server_compromised": 0.0,
+          "requests": 2.8,
+          "accepted": 2.2333333333333334,
+          "executions": 1.8333333333333333,
+          "executed_targeting_compromise": 0.0,
+          "observed_clearances": 0.0
+        },
+        "raw": {
+          "native_return": -9.4,
+          "dwell": 61.1,
+          "operational_dwell": 0.0,
+          "operational_server_compromised": 0.0,
+          "requests": 1.7666666666666666,
+          "accepted": 1.7666666666666666,
+          "executions": 1.3666666666666667,
+          "executed_targeting_compromise": 0.4,
+          "observed_clearances": 0.4
+        },
+        "reactive": {
+          "native_return": -13.366666666666667,
+          "dwell": 64.8,
+          "operational_dwell": 0.0,
+          "operational_server_compromised": 0.0,
+          "requests": 5.4,
+          "accepted": 5.4,
+          "executions": 4.366666666666666,
+          "executed_targeting_compromise": 0.0,
+          "observed_clearances": 0.0
+        },
+        "recalibrated": {
+          "native_return": -11.566666666666666,
+          "dwell": 64.76666666666667,
+          "operational_dwell": 0.0,
+          "operational_server_compromised": 0.0,
+          "requests": 3.6,
+          "accepted": 3.6,
+          "executions": 3.033333333333333,
+          "executed_targeting_compromise": 0.0,
+          "observed_clearances": 0.0
+        },
+        "sleep": {
+          "native_return": -7.966666666666667,
+          "dwell": 64.76666666666667,
+          "operational_dwell": 0.0,
+          "operational_server_compromised": 0.0,
+          "requests": 0.0,
+          "accepted": 0.0,
+          "executions": 0.0,
+          "executed_targeting_compromise": 0.0,
+          "observed_clearances": 0.0
+        }
+      },
+      "paired": {
+        "busy_guard_vs_original": {
+          "native_return": {
+            "mean": 0.5666666666666667,
+            "ci95": [
+              0.3,
+              0.8333333333333334
+            ]
+          },
+          "dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "executions": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "recalibrated_vs_sleep": {
+          "native_return": {
+            "mean": -3.6,
+            "ci95": [
+              -4.2,
+              -3.0
+            ]
+          },
+          "dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "executions": {
+            "mean": 3.033333333333333,
+            "ci95": [
+              2.5,
+              3.6
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "jepa_vs_sleep": {
+          "native_return": {
+            "mean": -1.8,
+            "ci95": [
+              -2.3333333333333335,
+              -1.3
+            ]
+          },
+          "dwell": {
+            "mean": -2.1,
+            "ci95": [
+              -3.8666666666666667,
+              -0.7
+            ]
+          },
+          "executions": {
+            "mean": 1.3666666666666667,
+            "ci95": [
+              1.0333333333333334,
+              1.7333333333333334
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "jepa_vs_raw": {
+          "native_return": {
+            "mean": -0.36666666666666664,
+            "ci95": [
+              -0.9,
+              0.13333333333333333
+            ]
+          },
+          "dwell": {
+            "mean": 1.5666666666666667,
+            "ci95": [
+              -0.9,
+              4.533333333333333
+            ]
+          },
+          "executions": {
+            "mean": 0.0,
+            "ci95": [
+              -0.3,
+              0.3
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "jepa_vs_autoencoder": {
+          "native_return": {
+            "mean": -0.1,
+            "ci95": [
+              -0.4666666666666667,
+              0.3
+            ]
+          },
+          "dwell": {
+            "mean": 1.0333333333333334,
+            "ci95": [
+              -1.2,
+              3.9
+            ]
+          },
+          "executions": {
+            "mean": 0.03333333333333333,
+            "ci95": [
+              -0.3333333333333333,
+              0.4
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "raw_vs_sleep": {
+          "native_return": {
+            "mean": -1.4333333333333333,
+            "ci95": [
+              -1.7666666666666666,
+              -1.1
+            ]
+          },
+          "dwell": {
+            "mean": -3.6666666666666665,
+            "ci95": [
+              -6.666666666666667,
+              -1.1666666666666667
+            ]
+          },
+          "executions": {
+            "mean": 1.3666666666666667,
+            "ci95": [
+              1.0,
+              1.7666666666666666
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "autoencoder_vs_sleep": {
+          "native_return": {
+            "mean": -1.7,
+            "ci95": [
+              -2.2,
+              -1.2333333333333334
+            ]
+          },
+          "dwell": {
+            "mean": -3.1333333333333333,
+            "ci95": [
+              -6.066666666666666,
+              -0.8333333333333334
+            ]
+          },
+          "executions": {
+            "mean": 1.3333333333333333,
+            "ci95": [
+              1.0,
+              1.7
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "pooled": {
+      "episodes_per_policy": 90,
+      "means": {
+        "autoencoder": {
+          "native_return": -7.666666666666667,
+          "dwell": 103.53333333333333,
+          "operational_dwell": 0.8444444444444444,
+          "operational_server_compromised": 0.13333333333333333,
+          "requests": 3.2,
+          "accepted": 3.2,
+          "executions": 2.4555555555555557,
+          "executed_targeting_compromise": 0.9333333333333333,
+          "observed_clearances": 0.9333333333333333
+        },
+        "busy_guard": {
+          "native_return": -7.988888888888889,
+          "dwell": 109.14444444444445,
+          "operational_dwell": 1.1111111111111112,
+          "operational_server_compromised": 0.1111111111111111,
+          "requests": 3.3777777777777778,
+          "accepted": 3.3777777777777778,
+          "executions": 2.7555555555555555,
+          "executed_targeting_compromise": 0.1111111111111111,
+          "observed_clearances": 0.1111111111111111
+        },
+        "jepa": {
+          "native_return": -7.822222222222222,
+          "dwell": 103.53333333333333,
+          "operational_dwell": 0.9666666666666667,
+          "operational_server_compromised": 0.14444444444444443,
+          "requests": 3.4444444444444446,
+          "accepted": 3.4444444444444446,
+          "executions": 2.5444444444444443,
+          "executed_targeting_compromise": 0.8777777777777778,
+          "observed_clearances": 0.8777777777777778
+        },
+        "original": {
+          "native_return": -8.955555555555556,
+          "dwell": 109.14444444444445,
+          "operational_dwell": 1.1111111111111112,
+          "operational_server_compromised": 0.1111111111111111,
+          "requests": 4.344444444444444,
+          "accepted": 3.3777777777777778,
+          "executions": 2.7555555555555555,
+          "executed_targeting_compromise": 0.1111111111111111,
+          "observed_clearances": 0.1111111111111111
+        },
+        "raw": {
+          "native_return": -7.722222222222222,
+          "dwell": 102.56666666666666,
+          "operational_dwell": 0.7444444444444445,
+          "operational_server_compromised": 0.14444444444444443,
+          "requests": 3.3666666666666667,
+          "accepted": 3.3666666666666667,
+          "executions": 2.7111111111111112,
+          "executed_targeting_compromise": 0.8777777777777778,
+          "observed_clearances": 0.8777777777777778
+        },
+        "reactive": {
+          "native_return": -11.511111111111111,
+          "dwell": 109.63333333333334,
+          "operational_dwell": 1.0444444444444445,
+          "operational_server_compromised": 0.1111111111111111,
+          "requests": 6.855555555555555,
+          "accepted": 6.855555555555555,
+          "executions": 5.611111111111111,
+          "executed_targeting_compromise": 0.1,
+          "observed_clearances": 0.1
+        },
+        "recalibrated": {
+          "native_return": -9.133333333333333,
+          "dwell": 109.23333333333333,
+          "operational_dwell": 1.1111111111111112,
+          "operational_server_compromised": 0.1111111111111111,
+          "requests": 4.655555555555556,
+          "accepted": 4.655555555555556,
+          "executions": 3.7888888888888888,
+          "executed_targeting_compromise": 0.12222222222222222,
+          "observed_clearances": 0.12222222222222222
+        },
+        "sleep": {
+          "native_return": -4.611111111111111,
+          "dwell": 110.55555555555556,
+          "operational_dwell": 1.2666666666666666,
+          "operational_server_compromised": 0.13333333333333333,
+          "requests": 0.0,
+          "accepted": 0.0,
+          "executions": 0.0,
+          "executed_targeting_compromise": 0.0,
+          "observed_clearances": 0.0
+        }
+      },
+      "paired": {
+        "busy_guard_vs_original": {
+          "native_return": {
+            "mean": 0.9666666666666667,
+            "ci95": [
+              0.7111111111111111,
+              1.233611111111112
+            ]
+          },
+          "dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "executions": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "recalibrated_vs_sleep": {
+          "native_return": {
+            "mean": -4.522222222222222,
+            "ci95": [
+              -4.988888888888889,
+              -4.066388888888888
+            ]
+          },
+          "dwell": {
+            "mean": -1.3222222222222222,
+            "ci95": [
+              -2.3777777777777778,
+              -0.45555555555555555
+            ]
+          },
+          "executions": {
+            "mean": 3.7888888888888888,
+            "ci95": [
+              3.4219444444444442,
+              4.188888888888889
+            ]
+          },
+          "operational_dwell": {
+            "mean": -0.15555555555555556,
+            "ci95": [
+              -0.4,
+              0.0
+            ]
+          }
+        },
+        "jepa_vs_sleep": {
+          "native_return": {
+            "mean": -3.2111111111111112,
+            "ci95": [
+              -3.6666666666666665,
+              -2.7777777777777777
+            ]
+          },
+          "dwell": {
+            "mean": -7.022222222222222,
+            "ci95": [
+              -9.366666666666667,
+              -4.777777777777778
+            ]
+          },
+          "executions": {
+            "mean": 2.5444444444444443,
+            "ci95": [
+              2.1666666666666665,
+              2.922222222222222
+            ]
+          },
+          "operational_dwell": {
+            "mean": -0.3,
+            "ci95": [
+              -0.6222222222222222,
+              -0.022222222222222223
+            ]
+          }
+        },
+        "jepa_vs_raw": {
+          "native_return": {
+            "mean": -0.1,
+            "ci95": [
+              -0.34444444444444444,
+              0.13333333333333333
+            ]
+          },
+          "dwell": {
+            "mean": 0.9666666666666667,
+            "ci95": [
+              -0.18888888888888888,
+              2.3113888888888896
+            ]
+          },
+          "executions": {
+            "mean": -0.16666666666666666,
+            "ci95": [
+              -0.36666666666666664,
+              0.03333333333333333
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.2222222222222222,
+            "ci95": [
+              -0.06666666666666667,
+              0.6111111111111112
+            ]
+          }
+        },
+        "jepa_vs_autoencoder": {
+          "native_return": {
+            "mean": -0.15555555555555556,
+            "ci95": [
+              -0.42249999999999993,
+              0.13333333333333333
+            ]
+          },
+          "dwell": {
+            "mean": 0.0,
+            "ci95": [
+              -1.1555555555555554,
+              1.2222222222222223
+            ]
+          },
+          "executions": {
+            "mean": 0.08888888888888889,
+            "ci95": [
+              -0.16666666666666666,
+              0.322500000000001
+            ]
+          },
+          "operational_dwell": {
+            "mean": 0.12222222222222222,
+            "ci95": [
+              -0.011388888888888794,
+              0.36666666666666664
+            ]
+          }
+        },
+        "raw_vs_sleep": {
+          "native_return": {
+            "mean": -3.111111111111111,
+            "ci95": [
+              -3.5444444444444443,
+              -2.7
+            ]
+          },
+          "dwell": {
+            "mean": -7.988888888888889,
+            "ci95": [
+              -10.43361111111111,
+              -5.7108333333333325
+            ]
+          },
+          "executions": {
+            "mean": 2.7111111111111112,
+            "ci95": [
+              2.3333333333333335,
+              3.088888888888889
+            ]
+          },
+          "operational_dwell": {
+            "mean": -0.5222222222222223,
+            "ci95": [
+              -0.9666666666666667,
+              -0.13305555555555454
+            ]
+          }
+        },
+        "autoencoder_vs_sleep": {
+          "native_return": {
+            "mean": -3.0555555555555554,
+            "ci95": [
+              -3.466666666666667,
+              -2.6444444444444444
+            ]
+          },
+          "dwell": {
+            "mean": -7.022222222222222,
+            "ci95": [
+              -9.311111111111112,
+              -4.8
+            ]
+          },
+          "executions": {
+            "mean": 2.4555555555555557,
+            "ci95": [
+              2.1,
+              2.8333333333333335
+            ]
+          },
+          "operational_dwell": {
+            "mean": -0.4222222222222222,
+            "ci95": [
+              -0.8222222222222222,
+              -0.08888888888888889
+            ]
+          }
+        }
+      }
+    }
+  }
+}

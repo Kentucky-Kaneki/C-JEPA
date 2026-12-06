@@ -1,164 +1,127 @@
-"""
-Calibrate Cyber-JEPA Decentralized Zone Defenders on CAGE Challenge 4.
+"""Fit and verify CAGE 4 zone alert thresholds on independent nominal episodes."""
 
-Collects nominal enterprise operational traces (with Red adversary absent/sleep)
-to establish clean phase-space reference manifolds:
-1. Normalizer statistics (mean, std) per agent
-2. Multi-centroid clean representations in latent space (K=3)
-3. Nominal mean velocity v_clean per agent
-"""
-
-import sys
+import argparse
+from collections import deque
+import json
 from pathlib import Path
-
-# Ensure src and CAGE 4 are in python path
-repo_root = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(repo_root / "src"))
-sys.path.insert(0, str(repo_root / "external" / "cage-challenge-4"))
+import random
 
 import numpy as np
 import torch
+from sklearn.cluster import KMeans
 
-from CybORG import CybORG
-from CybORG.Agents import SleepAgent, EnterpriseGreenAgent
-from CybORG.Simulator.Scenarios import EnterpriseScenarioGenerator
-from CybORG.Agents.Wrappers.EnterpriseMAE import EnterpriseMAE
-from cyber_jepa.representations.flat import FlatVectorRepresentation
+from run_cage4_multiagent_benchmark import (
+    CAGE4CyberJEPADefender, CybORG, EnterpriseGreenAgent, EnterpriseMAE,
+    EnterpriseScenarioGenerator, SleepAgent,
+)
 
 
-def run_calibration(
-    num_episodes: int = 5,
-    steps_per_episode: int = 30,
-    seed: int = 1001,
-    output_path: str = "experiments/cage_eval/cage4_calibration.pt",
-) -> None:
-    print(f"=== Starting CAGE 4 Cyber-JEPA Defender Calibration ===")
-    print(f"Episodes: {num_episodes}, Steps: {steps_per_episode}, Seed: {seed}")
-
-    # Load pretrained encoders
-    enc25 = FlatVectorRepresentation(obs_dim=100, hidden_dim=64, history_len=4)
-    ckpt25_path = repo_root / "experiments" / "phase6b" / "scale_25_flat" / "best.pt"
-    ckpt25 = torch.load(ckpt25_path, map_location="cpu", weights_only=False)
-    enc25.load_state_dict(ckpt25["online_encoder"])
-    enc25.eval()
-
-    enc100 = FlatVectorRepresentation(obs_dim=400, hidden_dim=64, history_len=4)
-    ckpt100_path = repo_root / "experiments" / "phase6b" / "scale_100_flat" / "best.pt"
-    ckpt100 = torch.load(ckpt100_path, map_location="cpu", weights_only=False)
-    enc100.load_state_dict(ckpt100["online_encoder"])
-    enc100.eval()
-
-    agent_names = [f"blue_agent_{i}" for i in range(5)]
-    raw_obs_data: dict[str, list[np.ndarray]] = {a: [] for a in agent_names}
-
-    # 1. Collect clean nominal observations
-    for ep in range(num_episodes):
-        sg = EnterpriseScenarioGenerator(
-            blue_agent_class=SleepAgent,
-            green_agent_class=EnterpriseGreenAgent,
-            red_agent_class=SleepAgent,
-            steps=steps_per_episode,
+def nominal_episodes(seeds, steps):
+    episodes = []
+    for seed in seeds:
+        random.seed(seed)
+        np.random.seed(seed)
+        scenario = EnterpriseScenarioGenerator(
+            blue_agent_class=SleepAgent, green_agent_class=EnterpriseGreenAgent,
+            red_agent_class=SleepAgent, steps=steps,
         )
-        cyborg = CybORG(sg, "sim", seed=seed + ep * 17)
-        env = EnterpriseMAE(cyborg)
-        obs, _ = env.reset()
+        env = EnterpriseMAE(CybORG(scenario, "sim", seed=seed))
+        observations, _ = env.reset()
+        traces = {agent: [] for agent in observations}
+        actions = {agent: env.action_labels(agent).index("Sleep") for agent in traces}
+        for _ in range(steps):
+            for agent, trace in traces.items():
+                trace.append(observations[agent].copy())
+            observations, _, term, trunc, _ = env.step(actions)
+            if all(term.values()) or all(trunc.values()):
+                break
+        episodes.append(traces)
+    return episodes
 
-        sleep_actions = {a: env.action_labels(a).index("Sleep") for a in agent_names}
 
-        for a in agent_names:
-            raw_obs_data[a].append(obs[a].copy())
+def normalized_windows(zone, trace):
+    first = zone._normalize_and_pad(trace[0])
+    history = deque([first] * zone.history_len, maxlen=zone.history_len)
+    windows = [np.stack(history)]
+    for observation in trace[1:]:
+        history.append(zone._normalize_and_pad(observation))
+        windows.append(np.stack(history))
+    return np.stack(windows)
 
-        for step in range(steps_per_episode):
-            obs, rews, term, trunc, _ = env.step(sleep_actions)
-            for a in agent_names:
-                raw_obs_data[a].append(obs[a].copy())
 
-    print("Data collection complete. Computing normalization and phase-space metrics...")
+def eligible_scores(zone, episodes):
+    scores = []
+    for episode in episodes:
+        zone.end_episode()
+        for observation in episode[zone.agent_id]:
+            score = zone.evaluate_state(observation)["score"]
+            if zone.step_count > zone.history_len:
+                scores.append(score)
+    return np.asarray(scores)
 
-    calibration_results: dict[str, dict] = {}
 
-    for a in agent_names:
-        obs_arr = np.array(raw_obs_data[a], dtype=np.float32)  # [N_total, D_raw]
-        mean = np.mean(obs_arr, axis=0)
-        std = np.std(obs_arr, axis=0)
-        std[std < 1e-4] = 1.0
-
-        target_dim = 100 if a != "blue_agent_4" else 400
-        encoder = enc25 if a != "blue_agent_4" else enc100
-
-        # Build sliding windows
-        latent_vectors = []
-        velocities = []
-        prev_norm_z = None
-
-        # Episode by episode sliding window computation
-        n_steps = steps_per_episode + 1
-        for ep in range(num_episodes):
-            ep_obs = obs_arr[ep * n_steps : (ep + 1) * n_steps]
-            norm_ep_obs = (ep_obs - mean) / std
-
-            padded_obs = np.zeros((len(norm_ep_obs), target_dim), dtype=np.float32)
-            padded_obs[:, : ep_obs.shape[1]] = norm_ep_obs
-
-            buf = []
-            prev_norm_z = None
-            for t in range(len(padded_obs)):
-                buf.append(padded_obs[t])
-                if len(buf) >= 4:
-                    window = np.stack(buf[-4:], axis=0)[np.newaxis, ...]  # [1, 4, D]
-                    with torch.no_grad():
-                        z = encoder.encode_context(torch.tensor(window), return_context_tokens=False)
-                        z_np = z.squeeze(0).cpu().numpy().astype(np.float32)
-                        norm_z = z_np / max(1e-12, float(np.linalg.norm(z_np)))
-                        latent_vectors.append(norm_z)
-
-                        if prev_norm_z is not None:
-                            v = float(np.clip(1.0 - np.dot(norm_z, prev_norm_z), 0.0, 2.0))
-                            velocities.append(v)
-                        prev_norm_z = norm_z
-
-        latents_arr = np.array(latent_vectors, dtype=np.float32)
-
-        # Perform KMeans clustering (K=6) to capture all operational phases
-        from sklearn.cluster import KMeans
-        n_clusters = min(6, len(latents_arr))
-        kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init="auto")
-        kmeans.fit(latents_arr)
-        clean_centroids_arr = kmeans.cluster_centers_.astype(np.float32)
-        norms = np.linalg.norm(clean_centroids_arr, axis=1, keepdims=True)
-        clean_centroids_arr = clean_centroids_arr / np.maximum(1e-12, norms)
-        clean_mean_vel = float(np.mean(velocities)) if velocities else 0.05
-
-        # Compute empirical clean score distribution to calibrate alert_threshold
-        clean_scores = []
-        w_v = 0.25
-        for i, norm_z in enumerate(latents_arr):
-            sims = np.dot(clean_centroids_arr, norm_z)
-            d_cluster = float(np.clip(1.0 - np.max(sims), 0.0, 2.0))
-            v_t = velocities[i - 1] if i > 0 and i - 1 < len(velocities) else clean_mean_vel
-            v_ratio = v_t / max(1e-4, clean_mean_vel)
-            v_anomaly = float(np.clip(abs(v_ratio - 1.0) / 2.0, 0.0, 1.0))
-            score = (1.0 - w_v) * d_cluster + w_v * v_anomaly
-            clean_scores.append(score)
-
-        thresh = float(np.percentile(clean_scores, 95) + 0.05) if clean_scores else 0.35
-
-        calibration_results[a] = {
-            "normalizer_mean": mean,
-            "normalizer_std": std,
-            "target_dim": target_dim,
-            "clean_centroids": clean_centroids_arr,
-            "clean_mean_velocity": max(1e-4, clean_mean_vel),
-            "alert_threshold": thresh,
-            "velocity_weight": w_v,
+def run_calibration(output, device="cpu", episodes=12, steps=30, seed=41001):
+    if episodes < 1 or steps < 7:
+        raise ValueError("Calibration needs at least one episode per split and seven steps.")
+    torch.set_num_threads(1)
+    splits = [list(range(seed + offset * episodes, seed + (offset + 1) * episodes))
+              for offset in range(3)]
+    fit, calibration, check = (nominal_episodes(seeds, steps) for seeds in splits)
+    team = CAGE4CyberJEPADefender.from_checkpoints(calibration_path=output, device=device)
+    result, counts = {}, {}
+    for agent, zone in team.zone_defenders.items():
+        traces = [episode[agent] for episode in fit]
+        flat = np.concatenate(traces).astype(np.float32)
+        zone.normalizer_mean = flat.mean(axis=0)
+        zone.normalizer_std = flat.std(axis=0)
+        zone.normalizer_std[zone.normalizer_std < 1e-4] = 1.0
+        zone.velocity_weight = 0.25
+        latents = [zone.encode_window(normalized_windows(zone, trace)) for trace in traces]
+        unit = [z / np.maximum(1e-12, np.linalg.norm(z, axis=1, keepdims=True)) for z in latents]
+        eligible = np.concatenate([z[zone.history_len:] for z in unit])
+        centers = KMeans(n_clusters=min(6, len(np.unique(eligible, axis=0))),
+                         random_state=42, n_init=10).fit(eligible).cluster_centers_
+        zone.clean_centroids = centers / np.maximum(1e-12, np.linalg.norm(centers, axis=1, keepdims=True))
+        velocity = np.concatenate([
+            np.clip(1 - (z[1:] * z[:-1]).sum(axis=1)[zone.history_len - 1:], 0, 2)
+            for z in unit
+        ])
+        zone.clean_mean_velocity = max(1e-4, float(velocity.mean()))
+        scores = eligible_scores(zone, calibration)
+        # Online alerts use >=. A threshold just above the quantile excludes tied scores.
+        quantile = np.quantile(scores, 0.95, method="higher")
+        zone.alert_threshold = float(np.nextafter(quantile, np.inf))
+        measured = eligible_scores(zone, check)
+        counts[agent] = {
+            "threshold": zone.alert_threshold,
+            "calibration_alerts": int((scores >= zone.alert_threshold).sum()),
+            "calibration_decisions": len(scores),
+            "check_alerts": int((measured >= zone.alert_threshold).sum()),
+            "check_decisions": len(measured),
         }
-        print(f"  {a}: target_dim={target_dim}, centroids={len(clean_centroids_arr)}, v_clean={clean_mean_vel:.4f}, alert_threshold={thresh:.4f}")
+        result[agent] = {
+            "normalizer_mean": zone.normalizer_mean,
+            "normalizer_std": zone.normalizer_std,
+            "target_dim": zone.obs_dim,
+            "clean_centroids": zone.clean_centroids,
+            "clean_mean_velocity": zone.clean_mean_velocity,
+            "velocity_weight": zone.velocity_weight,
+            "alert_threshold": zone.alert_threshold,
+        }
 
-    out_file = repo_root / output_path
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(calibration_results, out_file)
-    print(f"Calibration saved successfully to: {out_file}")
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(result, output)
+    metrics = {"fit_seeds": splits[0], "calibration_seeds": splits[1],
+               "check_seeds": splits[2], "agents": counts}
+    output.with_suffix(".json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    print(json.dumps(metrics, indent=2))
 
 
 if __name__ == "__main__":
-    run_calibration()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path,
+                        default=Path("experiments/cage_eval/revision/cage4_calibration.pt"))
+    parser.add_argument("--device", default="cpu")
+    args = parser.parse_args()
+    run_calibration(args.output, args.device)

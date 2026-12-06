@@ -1,0 +1,176 @@
+{
+  "complete_days": 6,
+  "train_days_zero_indexed": [
+    0
+  ],
+  "test_days_zero_indexed": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "candidate_test_windows": 789102,
+  "known_red_destination_windows": 20,
+  "known_labels_in_candidates": 20,
+  "events_parsed": 104638201,
+  "last_timestamp_seen": 563700,
+  "training_windows": 60000,
+  "epochs": 5,
+  "auth_prefix_sha256": "4f87047b4a814ae13c72301ba64f1844c500712cb467d68aecf9dfe5160cb7a9",
+  "redteam_sha256": "6bbc0c7dff64e476efb08fef260822b058fd09d44d17ec488a16e80474d1e532",
+  "metrics": {
+    "raw": {
+      "average_precision_among_active_windows": 0.00016270629201102358,
+      "alert_budgets": {
+        "1": {
+          "alerts": 96,
+          "known_label_hits": 0,
+          "recall_all_known_labels": 0.0,
+          "by_day": {
+            "2": {
+              "alerts": 24,
+              "hits": 0
+            },
+            "3": {
+              "alerts": 24,
+              "hits": 0
+            },
+            "4": {
+              "alerts": 24,
+              "hits": 0
+            },
+            "5": {
+              "alerts": 24,
+              "hits": 0
+            }
+          }
+        },
+        "5": {
+          "alerts": 480,
+          "known_label_hits": 0,
+          "recall_all_known_labels": 0.0,
+          "by_day": {
+            "2": {
+              "alerts": 120,
+              "hits": 0
+            },
+            "3": {
+              "alerts": 120,
+              "hits": 0
+            },
+            "4": {
+              "alerts": 120,
+              "hits": 0
+            },
+            "5": {
+              "alerts": 120,
+              "hits": 0
+            }
+          }
+        }
+      }
+    },
+    "autoencoder": {
+      "average_precision_among_active_windows": 0.022729956806869397,
+      "alert_budgets": {
+        "1": {
+          "alerts": 96,
+          "known_label_hits": 1,
+          "recall_all_known_labels": 0.05,
+          "by_day": {
+            "2": {
+              "alerts": 24,
+              "hits": 0
+            },
+            "3": {
+              "alerts": 24,
+              "hits": 0
+            },
+            "4": {
+              "alerts": 24,
+              "hits": 0
+            },
+            "5": {
+              "alerts": 24,
+              "hits": 1
+            }
+          }
+        },
+        "5": {
+          "alerts": 480,
+          "known_label_hits": 2,
+          "recall_all_known_labels": 0.1,
+          "by_day": {
+            "2": {
+              "alerts": 120,
+              "hits": 0
+            },
+            "3": {
+              "alerts": 120,
+              "hits": 0
+            },
+            "4": {
+              "alerts": 120,
+              "hits": 0
+            },
+            "5": {
+              "alerts": 120,
+              "hits": 2
+            }
+          }
+        }
+      }
+    },
+    "jepa": {
+      "average_precision_among_active_windows": 0.000383619595953843,
+      "alert_budgets": {
+        "1": {
+          "alerts": 96,
+          "known_label_hits": 0,
+          "recall_all_known_labels": 0.0,
+          "by_day": {
+            "2": {
+              "alerts": 24,
+              "hits": 0
+            },
+            "3": {
+              "alerts": 24,
+              "hits": 0
+            },
+            "4": {
+              "alerts": 24,
+              "hits": 0
+            },
+            "5": {
+              "alerts": 24,
+              "hits": 0
+            }
+          }
+        },
+        "5": {
+          "alerts": 480,
+          "known_label_hits": 0,
+          "recall_all_known_labels": 0.0,
+          "by_day": {
+            "2": {
+              "alerts": 120,
+              "hits": 0
+            },
+            "3": {
+              "alerts": 120,
+              "hits": 0
+            },
+            "4": {
+              "alerts": 120,
+              "hits": 0
+            },
+            "5": {
+              "alerts": 120,
+              "hits": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

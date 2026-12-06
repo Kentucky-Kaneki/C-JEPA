@@ -31,6 +31,8 @@ from CybORG.Simulator.Actions import Sleep
 from cyber_jepa.representations.flat import FlatVectorRepresentation
 from cyber_jepa.models.jepa import CyberJEPA
 
+RESTORE_DURATION = 5
+
 
 class ZoneJEPADefender(BaseAgent):
     """Decentralized single-zone defender driven by a Cyber-JEPA world model."""
@@ -51,6 +53,7 @@ class ZoneJEPADefender(BaseAgent):
         normalizer_std: np.ndarray | None = None,
         restore_cooldown_steps: int = 2,
         device: str | torch.device = "cpu",
+        suppress_busy_restores: bool = True,
     ):
         super().__init__(name=name)
         self.agent_id = agent_id
@@ -61,6 +64,7 @@ class ZoneJEPADefender(BaseAgent):
         self.velocity_weight = velocity_weight
         self.clean_mean_velocity = clean_mean_velocity
         self.restore_cooldown_steps = restore_cooldown_steps
+        self.suppress_busy_restores = suppress_busy_restores
         self.device = torch.device(device)
 
         self.model = model
@@ -81,6 +85,7 @@ class ZoneJEPADefender(BaseAgent):
         self.prev_norm_z: np.ndarray | None = None
         self.cooldowns: dict[str, int] = {}
         self.step_count = 0
+        self.restore_ready_step = 0
         self.last_action_idx = 0
         self.last_action_label = "Sleep"
         self.last_diagnostics: dict[str, Any] = {}
@@ -91,6 +96,7 @@ class ZoneJEPADefender(BaseAgent):
         self.prev_norm_z = None
         self.cooldowns.clear()
         self.step_count = 0
+        self.restore_ready_step = 0
         self.last_action_idx = 0
         self.last_action_label = "Sleep"
         self.last_diagnostics.clear()
@@ -105,6 +111,13 @@ class ZoneJEPADefender(BaseAgent):
         padded = np.zeros(self.obs_dim, dtype=np.float32)
         padded[: len(norm)] = norm
         return padded
+
+    def encode_window(self, window: np.ndarray) -> np.ndarray:
+        """Encode a batch of normalized observation windows."""
+        windows = torch.as_tensor(window, dtype=torch.float32, device=self.device)
+        with torch.inference_mode():
+            latents = self.model.online_encoder.encode_context(windows, return_context_tokens=False)
+        return latents.cpu().numpy().astype(np.float32, copy=False)
 
     def evaluate_state(self, raw_obs: np.ndarray) -> dict[str, Any]:
         """Ingest observation into sliding window and compute latent phase-space anomaly score."""
@@ -130,11 +143,7 @@ class ZoneJEPADefender(BaseAgent):
             return diag
 
         window_np = np.stack(list(self.obs_buffer), axis=0)[np.newaxis, ...]
-        window_t = torch.tensor(window_np, dtype=torch.float32, device=self.device)
-
-        with torch.no_grad():
-            latent_t = self.model.online_encoder.encode_context(window_t, return_context_tokens=False)
-            z_t = latent_t.squeeze(0).cpu().numpy().astype(np.float32)
+        z_t = self.encode_window(window_np)[0]
 
         norm_z = z_t / max(1e-12, float(np.linalg.norm(z_t)))
 
@@ -183,7 +192,7 @@ class ZoneJEPADefender(BaseAgent):
 
         # Parse actions
         labels = action_labels or []
-        mask = action_mask or ([True] * len(labels))
+        mask = action_mask if action_mask is not None else [True] * len(labels)
 
         sleep_idx = 0
         restore_map: dict[str, int] = {}
@@ -217,7 +226,7 @@ class ZoneJEPADefender(BaseAgent):
         has_phase_alert = (score >= self.alert_threshold) and (self.step_count > self.history_len)
 
         # Case 1: Nominal Network (S_t < tau) -> Sleep
-        if not has_phase_alert:
+        if not has_phase_alert or self.step_count < self.restore_ready_step:
             self.last_action_idx = sleep_idx
             self.last_action_label = "Sleep"
             return sleep_idx
@@ -242,6 +251,8 @@ class ZoneJEPADefender(BaseAgent):
             if target_host in restore_map:
                 chosen_idx = restore_map[target_host]
                 self.cooldowns[target_host] = self.restore_cooldown_steps
+                if self.suppress_busy_restores:
+                    self.restore_ready_step = self.step_count + RESTORE_DURATION
                 self.last_action_idx = chosen_idx
                 self.last_action_label = f"Restore {target_host}"
                 return chosen_idx
@@ -286,6 +297,7 @@ class CAGE4CyberJEPADefender:
         scale_100_checkpoint: str | Path = "experiments/phase6b/scale_100_flat/best.pt",
         calibration_path: str | Path = "experiments/cage_eval/cage4_calibration.pt",
         device: str | torch.device = "cpu",
+        suppress_busy_restores: bool = True,
     ) -> "CAGE4CyberJEPADefender":
         """Instantiate decentralized defender team from pretrained checkpoints and calibration."""
         dev = torch.device(device)
@@ -333,13 +345,14 @@ class CAGE4CyberJEPADefender:
                 raw_obs_dim=raw_obs_dim,
                 history_len=4,
                 alert_threshold=alert_threshold,
-                velocity_weight=0.25,
+                velocity_weight=c_info.get("velocity_weight", 0.25),
                 clean_mean_velocity=clean_mean_vel,
                 clean_centroids=clean_centroids,
                 normalizer_mean=normalizer_mean,
                 normalizer_std=normalizer_std,
                 restore_cooldown_steps=2,
                 device=dev,
+                suppress_busy_restores=suppress_busy_restores,
             )
 
         return cls(defenders)
@@ -379,12 +392,14 @@ class CAGE4CyberJEPADefender:
 class CAGE4ReactiveDefender:
     """Reactive heuristic baseline defender responding strictly to overt telemetry."""
 
-    def __init__(self, restore_cooldown_steps: int = 2):
+    def __init__(self, restore_cooldown_steps: int = 2, suppress_busy_restores: bool = True):
         self.restore_cooldown_steps = restore_cooldown_steps
-        self.cooldowns: dict[str, dict[str, int]] = {f"blue_agent_{i}": {} for i in range(5)}
+        self.suppress_busy_restores = suppress_busy_restores
+        self.end_episode()
 
     def end_episode(self) -> None:
         self.cooldowns = {f"blue_agent_{i}": {} for i in range(5)}
+        self.restore_remaining = {a: 0 for a in self.cooldowns}
 
     def get_actions(
         self,
@@ -397,7 +412,9 @@ class CAGE4ReactiveDefender:
         for agent_id in observations:
             obs = observations[agent_id]
             labels = action_labels_dict.get(agent_id, []) if action_labels_dict else []
-            mask = info.get(agent_id, {}).get("action_mask") if info else [True] * len(labels)
+            mask = info.get(agent_id, {}).get("action_mask") if info else None
+            if mask is None:
+                mask = [True] * len(labels)
 
             sleep_idx = labels.index("Sleep") if "Sleep" in labels else 0
             restore_map: dict[str, int] = {}
@@ -410,6 +427,11 @@ class CAGE4ReactiveDefender:
                 self.cooldowns[agent_id][h] -= 1
                 if self.cooldowns[agent_id][h] <= 0:
                     del self.cooldowns[agent_id][h]
+
+            if self.restore_remaining[agent_id] > 0:
+                self.restore_remaining[agent_id] -= 1
+                actions[agent_id] = sleep_idx
+                continue
 
             # Telemetry check: unauthorized network connections indicate adversary activity
             # In BlueFlatWrapper:
@@ -435,6 +457,8 @@ class CAGE4ReactiveDefender:
             if target and target in restore_map:
                 actions[agent_id] = restore_map[target]
                 self.cooldowns[agent_id][target] = self.restore_cooldown_steps
+                if self.suppress_busy_restores:
+                    self.restore_remaining[agent_id] = RESTORE_DURATION - 1
             else:
                 actions[agent_id] = sleep_idx
         return actions
