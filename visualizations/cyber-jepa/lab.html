@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber-JEPA · Network defense lab</title>
+<style>/*STYLE*/</style></head>
+<body>
+<header><div class="bar shell">
+<div class="brand"><svg width="36" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="#173cc8" d="M2 26L20 17L38 26L20 36Z"/><path fill="#5591fc" stroke="white" stroke-width="1.8" d="M1 19L20 9L39 19L20 29Z"/><path fill="#245af3" stroke="white" stroke-width="1.8" d="M1 12L20 2L39 12L20 22Z"/><path fill="#adf5ff" d="M13 12L20 8L27 12L20 16Z"/></svg>Cyber-JEPA</div>
+<nav><button id="sim" class="active" data-page="sim" data-ic="network">Simulation</button><button id="inside" data-page="inside" data-ic="layers">Inside Cyber-JEPA</button><button id="apps" data-page="apps" data-ic="globe">Applications</button></nav>
+<div class="extras"><button class="notes" data-ic="book" id="notes" title="Study notes" aria-label="Study notes"><span>Study notes</span></button><button class="primary" id="tour" data-ic="play">Try a decision</button></div></div></header>
+<main class="shell">
+<section id="simPage">
+<div class="heading"><div><div class="eyebrow"><i></i> CYBORG &nbsp; / &nbsp; CAGE 4 &nbsp; / &nbsp; RECORDED REPLAY</div>
+<h1>Network defense simulation</h1></div>
+<div class="policy"><span>Decision rule</span><div class="seg"><button id="sampled" class="active">Sampled</button><button id="greedy">Greedy</button></div><button class="help" aria-label="Explain decision rules" id="rule">?</button></div></div>
+<div class="dashboard">
+<section class="panel net">
+<div class="mapHead"><h2><span class="icon" data-ic="network"></span>Network view</h2>
+<button id="truth" aria-pressed="false"><span class="toggle"></span>Reveal compromise</button></div>
+<div class="map"><svg viewBox="0 0 820 428" id="map" role="group" aria-label="Seven interactive computers linked to the defense policy"></svg></div>
+<div class="legend"><span><i class="dot idle"></i>Monitored</span><span><i class="dot amber"></i>Restoring</span><span><i class="dot red"></i>Compromised</span><span><i class="dot green"></i>Cleared</span></div>
+</section>
+<section class="panel inspector">
+<div class="headHost"><div class="hostIcon" id="hostIcon"></div><div><span class="over">SELECTED HOST</span><h2 id="hostName"></h2></div><button id="detail" class="square" title="Inspect latent values" aria-label="Inspect latent values" data-ic="expand"></button></div>
+<div id="observe" class="block"></div>
+<div class="block"><div class="split"><h3><b>2</b>Predict the future</h3>
+<div class="seg tiny" id="horizons"><button data-h="4">+4</button><button class="active" data-h="5">+5</button><button data-h="10">+10</button></div></div>
+<div id="latent"></div></div>
+<div class="block last" id="decide"></div>
+</section></div>
+<section class="panel player">
+<div class="controls"><div class="buttons"><button id="reset" data-ic="reset" title="Restart" aria-label="Restart"></button><button id="prev" data-ic="prev" title="Previous tick" aria-label="Previous tick"></button><button id="play" aria-label="Play replay"></button><button id="next" data-ic="next" title="Next tick" aria-label="Next tick"></button></div>
+<div class="tick">Tick <strong id="pos">05</strong> / 29</div>
+<div id="track"><div id="rail"></div><input id="timeline" aria-label="Simulation tick" type="range" min="1" max="29" value="5"><div id="milestones"></div></div>
+<button id="speed" title="Playback speed">1×</button>
+</div><div class="narrate" id="narrate" aria-live="polite"></div>
+</section>
+<div class="foot"><span>Seven selected hosts · Schematic links · Seed 81006</span><button class="link" id="compare">Compare both outcomes →</button></div>
+</section>
+<section id="insidePage" hidden></section>
+<section id="appsPage" hidden></section>
+</main>
+<dialog id="modal"><div class="dialogTop"><span class="eyebrow">CYBER-JEPA &nbsp; / &nbsp; RESEARCH LAB</span><button class="square" id="close" data-ic="x" aria-label="Close"></button></div><div id="body"></div></dialog>
+<script>const recorded=/*DATA*/;
+/*APP*/</script></body></html>
